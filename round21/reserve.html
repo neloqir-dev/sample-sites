@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>予約の申し込み｜白縁歯科クリニック（見本・架空）</title>
+<meta name="description" content="予約の仮の申し込み（見本。送信はされません）。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+<script src="reserve.js" defer></script>
+</head>
+<body class="p-reserve">
+<a class="skip" href="#main">本文へ</a>
+<header class="site-head">
+<div class="wrap head-in">
+<a class="brand" href="index.html"><span class="plate" aria-hidden="true">白縁</span><span class="brand-text"><span class="brand-name">白縁歯科クリニック</span><span class="brand-kana">しろべり・灯野市</span></span></a>
+<span class="demo" data-demo-badge>見本<span class="vh">（架空の医院のサイトです）</span></span>
+<button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">メニュー</button>
+<nav data-site-nav id="site-nav" aria-label="サイトの案内">
+<ul><li><a href="index.html">トップ</a></li><li><a href="first.html">初めての方へ</a></li><li><a href="treatment.html">診療の内容</a></li><li><a href="fees.html">料金</a></li><li><a href="clinic.html">医院と場所</a></li><li><a href="reserve.html" aria-current="page" class="nav-reserve">予約の申し込み</a></li></ul>
+</nav>
+</div>
+</header>
+<main id="main">
+
+<div class="wrap page-head">
+<h1>予約の申し込み</h1>
+<p class="lead">この申し込みは<strong>仮の予約</strong>です。医院から電話かメールでご連絡し、日時が決まります。</p>
+<p class="pain-box"><strong>痛みが強い・腫れている・急ぐ時</strong>は、申し込みではなくお電話で（診療時間内）。<a class="tel" href="tel:000-0000-0000">000-0000-0000</a></p>
+</div>
+<div class="wrap reserve-in">
+<ol class="steps" aria-label="申し込みの段">
+<li data-s="input" aria-current="step"><span>1</span>入力</li>
+<li data-s="confirm"><span>2</span>確認</li>
+<li data-s="done"><span>3</span>受付</li>
+</ol>
+<form data-reserve novalidate>
+<noscript><p class="nojs">このフォームは、JavaScript が切れていると使えません。お電話でお申し込みください。<a class="tel" href="tel:000-0000-0000">000-0000-0000</a></p></noscript>
+<div data-step="input">
+<p class="step-now">いまの段：1 入力</p>
+<fieldset class="group" id="f-visit">
+<legend>当院は</legend>
+<div class="opts"><label class="opt"><input type="radio" name="visit" value="first"><span>初めて</span></label><label class="opt"><input type="radio" name="visit" value="again"><span>通ったことがある</span></label></div>
+</fieldset>
+<fieldset class="group" id="f-topic" aria-describedby="err-topic">
+<legend>相談したいこと<span class="req">必須</span></legend>
+<div class="opts"><label class="opt"><input type="radio" name="topic" value="check"><span>検診・歯のそうじ</span></label><label class="opt"><input type="radio" name="topic" value="pain"><span>痛み・しみる</span></label><label class="opt"><input type="radio" name="topic" value="lost"><span>つめ物・被せ物が取れた</span></label><label class="opt"><input type="radio" name="topic" value="gum"><span>歯ぐき</span></label><label class="opt"><input type="radio" name="topic" value="kids"><span>子どもの歯</span></label><label class="opt"><input type="radio" name="topic" value="self"><span>自由診療の相談</span></label><label class="opt"><input type="radio" name="topic" value="other"><span>そのほか</span></label></div>
+<p class="err" id="err-topic" hidden></p>
+</fieldset>
+<p class="hint">日にちは明日から4週間。木曜・日曜は休診のため選べません。水曜は午前だけ、土曜の午後は16:30までです。</p>
+<fieldset class="wish" id="f-wish1" data-wish="1" aria-describedby="err-wish1">
+<legend>第1希望<span class="req">必須</span></legend>
+<div class="wish-row">
+<label class="field"><span>日にち</span><select name="date1" id="date1" aria-describedby="err-wish1"><option value="">選ぶ</option></select></label>
+<div class="tod" role="radiogroup" aria-label="第1希望の時間帯"><label class="opt"><input type="radio" name="tod1" value="am"><span>午前</span></label><label class="opt"><input type="radio" name="tod1" value="pm"><span>午後</span></label></div>
+</div>
+<p class="tod-note" id="tod-note1" hidden></p>
+<p class="err" id="err-wish1" hidden></p>
+</fieldset>
+<fieldset class="wish" id="f-wish2" data-wish="2">
+<legend>第2希望<span class="opt-tag">任意</span></legend>
+<div class="wish-row">
+<label class="field"><span>日にち</span><select name="date2" id="date2"><option value="">選ぶ</option></select></label>
+<div class="tod" role="radiogroup" aria-label="第2希望の時間帯"><label class="opt"><input type="radio" name="tod2" value="am"><span>午前</span></label><label class="opt"><input type="radio" name="tod2" value="pm"><span>午後</span></label></div>
+</div>
+<p class="tod-note" id="tod-note2" hidden></p>
+
+</fieldset>
+<fieldset class="wish" id="f-wish3" data-wish="3">
+<legend>第3希望<span class="opt-tag">任意</span></legend>
+<div class="wish-row">
+<label class="field"><span>日にち</span><select name="date3" id="date3"><option value="">選ぶ</option></select></label>
+<div class="tod" role="radiogroup" aria-label="第3希望の時間帯"><label class="opt"><input type="radio" name="tod3" value="am"><span>午前</span></label><label class="opt"><input type="radio" name="tod3" value="pm"><span>午後</span></label></div>
+</div>
+<p class="tod-note" id="tod-note3" hidden></p>
+
+</fieldset>
+<div class="field-block">
+<label for="name">お名前<span class="req">必須</span></label>
+<input id="name" name="name" type="text" autocomplete="name" aria-describedby="err-name">
+<p class="err" id="err-name" hidden></p>
+</div>
+<div class="field-block">
+<label for="kana">ふりがな<span class="opt-tag">任意</span></label>
+<input id="kana" name="kana" type="text">
+</div>
+<fieldset class="group" id="f-contact" aria-describedby="contact-hint err-contact">
+<legend>連絡先<span class="req">どちらか必須</span></legend>
+<p class="hint" id="contact-hint">医院から日時のご連絡に使います。</p>
+<div class="field-block">
+<label for="tel">電話</label>
+<input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-contact err-tel">
+<p class="err" id="err-tel" hidden></p>
+</div>
+<div class="field-block">
+<label for="email">メール</label>
+<input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-contact err-email">
+<p class="err" id="err-email" hidden></p>
+</div>
+<p class="err" id="err-contact" hidden></p>
+</fieldset>
+<div class="field-block">
+<label for="health">体の具合やお薬のこと<span class="opt-tag">任意</span></label>
+<textarea id="health" name="health" rows="4" aria-describedby="health-hint"></textarea>
+<p class="hint" id="health-hint">書かなくても申し込めます。持病・飲んでいる薬・妊娠中など、先に知らせたいことがあれば。来院の日に問診票でもうかがいます。</p>
+</div>
+<div class="field-block agree">
+<label class="opt"><input type="checkbox" name="agree" id="agree" aria-describedby="err-agree"><span><a href="privacy.html">個人情報の扱い</a>に同意します<span class="req">必須</span></span></label>
+<p class="err" id="err-agree" hidden></p>
+</div>
+<p class="saved" data-draft-note hidden>入力のとちゅうは、この端末に残ります。</p>
+<button type="submit" class="btn" data-to-confirm disabled>入力の内容を確認する</button>
+</div>
+<div data-step="confirm" hidden>
+<p class="step-now" tabindex="-1">いまの段：2 確認</p>
+<p>次の内容で申し込みます。まだ申し込まれていません。</p>
+<dl class="confirm-list" data-confirm></dl>
+<div class="actions">
+<button type="button" class="btn-line" data-back>戻って直す</button>
+<button type="button" class="btn" data-send>この内容で申し込む</button>
+</div>
+</div>
+<div data-step="done" hidden>
+<p class="step-now" tabindex="-1">いまの段：3 受付</p>
+<div data-done>
+<p class="done-title">受付済み（仮の予約）</p>
+<p>受付番号</p>
+<p class="receipt" data-receipt></p>
+<p>医院から2診療日以内に、電話かメールでご連絡します。急ぐ時はお電話ください。</p>
+<p class="small" data-done-at></p>
+<button type="button" class="btn-line" data-new>別の申し込みをする</button>
+</div>
+</div>
+</form>
+</div>
+<aside class="wrap demo-note" aria-label="見本の注"><p><span class="dn-h">見本の注</span>見本のため、申し込みはどこにも送られません。受付の記録は、この端末に30分だけ残ります。</p></aside>
+</main>
+<footer class="site-foot">
+<div class="wrap foot-in">
+<div>
+<p class="foot-name">白縁（しろべり）歯科クリニック</p>
+<p><strong>架空の医院です。</strong>この住所・電話番号・人物・料金はすべて見本で、実在しません。</p>
+</div>
+<div>
+<p>灯野市白縁町2-3-4 ほたるビル2階（架空）</p>
+<p>電話 <a href="tel:000-0000-0000">000-0000-0000</a>（見本）・<a href="mailto:info@example.com">info@example.com</a>（見本）</p>
+</div>
+<ul class="foot-links"><li><a href="privacy.html">個人情報の扱い</a></li><li><a href="fees.html">料金（見本）</a></li><li><a href="clinic.html#access">場所と行き方</a></li></ul>
+</div>
+</footer>
+</body>
+</html>
