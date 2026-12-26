@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>くもまど幼稚園（見本・架空の幼稚園）｜D そとへ いこう案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mihon" role="note">見本（架空の幼稚園です）　子どもの言葉・名前・住所・電話・費用・日程はすべて作り物です</p>
+<main id="top">
+  <section class="yard" id="yard">
+    <header class="head"><a class="logo" href="#top">くもまど幼稚園</a><nav aria-label="ページ"><a href="day.html">一日</a><a href="life.html">園のこと</a><a href="join.html">入園</a><a href="visit.html">見学</a></nav></header>
+    <i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i>
+    <h1 aria-label="そとへ いこう"><span aria-hidden="true" id="title"></span></h1>
+    <svg class="hill" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C180 0 330 10 520 60 S860 130 1000 50 V200 H0Z" fill="#8fd063"/><path d="M0 120 C220 70 420 150 640 120 S900 90 1000 130 V200 H0Z" fill="#6fbd4b"/></svg>
+    <div id="balls" role="img" aria-label="園での写真が、丸い玉になって弾んでいる"></div>
+    <p class="hint">玉をつかんで、投げてみてください</p>
+  </section>
+
+  <section class="road" id="road" aria-labelledby="road-t">
+    <svg id="way" aria-hidden="true"><path class="edge"/><path class="tar"/><path class="line"/></svg>
+    <div id="bus" aria-hidden="true"><svg viewBox="0 0 60 120"><rect x="5" y="6" width="50" height="110" rx="13" fill="rgba(20,60,95,.22)" transform="translate(5 5)"/><rect x="5" y="4" width="50" height="110" rx="13" fill="#fff"/><rect x="5" y="42" width="50" height="40" fill="#54b4f0"/><rect x="10" y="88" width="40" height="17" rx="6" fill="#123f66"/><rect x="11" y="10" width="38" height="8" rx="4" fill="#123f66"/><rect x="16" y="26" width="28" height="10" rx="4" fill="#ffd22e"/><circle cx="13" cy="111" r="4" fill="#ffe58a"/><circle cx="47" cy="111" r="4" fill="#ffe58a"/><rect x="0" y="86" width="6" height="10" rx="3" fill="#123f66"/><rect x="54" y="86" width="6" height="10" rx="3" fill="#123f66"/></svg></div>
+    <h2 id="road-t">バスに乗って、<br>一日を一周。</h2>
+    <ol>
+      <li><img src="img/bus.jpg" alt="先生に手をとってもらい、園児がバスを降りる" loading="lazy"><div><time>8:25</time><h3>バスが着く</h3><p>駅からと、川べりから。二つの道を回ってきます。</p></div></li>
+      <li><img src="img/sand.jpg" alt="砂場で、先生と園児3人が大きな山を作っている" loading="lazy"><div><time>9:30</time><h3>外へ出る</h3><p>お昼まで、ずっと外。何をするかは、子どもがきめます。</p></div></li>
+      <li><img src="img/lunch.jpg" alt="園児4人と先生が、並んで給食を食べている" loading="lazy"><div><time>11:45</time><h3>おひる</h3><p>園の台所で作ります。においで、もう時間がわかります。</p></div></li>
+      <li><img src="img/book.jpg" alt="先生が大きな絵本を見せ、園児5人が見上げている" loading="lazy"><div><time>13:15</time><h3>絵本</h3><p>一日に1さつだけ。つづきは、あしたのお楽しみです。</p></div></li>
+      <li><img src="img/pickup.jpg" alt="門の前で、先生が父親と手をつないだ園児に話しかけている" loading="lazy"><div><time>14:00</time><h3>またあした</h3><p>その日にあった事を、先生から。預かりは 18:30 まであります。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="sky" id="sky" aria-labelledby="sky-t">
+    <div class="layer l0 on"><img src="img/up.jpg" alt="空を指さして見上げる園児"></div><div class="layer l1"><img src="img/rain.jpg" alt="黄色い傘と長ぐつの園児"></div><div class="layer l2"><img src="img/leaf.jpg" alt="もみじを両手でかかげる園児"></div>
+    <canvas id="fall" aria-hidden="true"></canvas>
+    <form id="wx"><h2 id="sky-t">てんきを、<br>かえてみる。</h2><div class="picks"><label><input type="radio" name="w" value="0" checked><span>はれ</span></label><label><input type="radio" name="w" value="1"><span>あめ</span></label><label><input type="radio" name="w" value="2"><span>あき</span></label></div><p id="say" aria-live="polite"></p></form>
+  </section>
+
+  <section class="come" id="come" aria-labelledby="come-t">
+    <h2 id="come-t">見に、<br>きてください。</h2>
+    <form id="f" novalidate>
+      <fieldset><legend>見学の日<em>必須</em></legend><div class="days"><label><input type="radio" name="d" value="1月16日（土）" data-err="見学の日を、ひとつえらんでください"><span><b>1/16</b>土 10:00</span></label><label><input type="radio" name="d" value="1月30日（土）"><span><b>1/30</b>土 10:00</span></label><label><input type="radio" name="d" value="2月13日（土）"><span><b>2/13</b>土 10:00</span></label></div><small class="err" id="d-err" role="alert"></small></fieldset>
+      <label class="fld">保護者のお名前<em>必須</em><small>例：空見 はな</small><input type="text" name="name" required autocomplete="name" data-err="お名前を入れてください" aria-describedby="name-err"><small class="err" id="name-err" role="alert"></small></label>
+      <label class="fld">お電話番号<em>必須</em><small>例：00-0000-0000</small><input type="tel" name="tel" required autocomplete="tel" data-err="電話番号を、10けたか11けたで入れてください" aria-describedby="tel-err"><small class="err" id="tel-err" role="alert"></small></label>
+      <button class="send">この日に行く</button><p class="done" role="status"></p>
+    </form>
+    <dl>
+      <div><dt>いまの空き</dt><dd><span class="nb">3歳 36名</span>、<span class="nb">4歳 6名</span>、<span class="nb">5歳 4名</span></dd></div>
+      <div><dt>毎月</dt><dd>給食費 5,500円<small>通園バスは 3,000円、預かりは<span class="nb">1時間 200円</span></small></dd></div>
+      <div><dt>はじめに</dt><dd><span class="nb">入園料 30,000円</span>、<span class="nb">制服 24,000円</span><small>見本の金額・税込</small></dd></div>
+      <div><dt>場所</dt><dd>空見市 雲町 2-3<small>架空の住所。空見駅から歩いて12分</small></dd></div>
+      <div><dt>電話</dt><dd><span class="nb">00-0000-0000</span><small>見本の番号、平日 9:00〜17:00</small></dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="foot"><p>くもまど幼稚園</p><p>このページは Web 制作の見本です。実在の園・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）で、写っている子どもと先生は実在しません。</p></footer>
+<script src="form.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

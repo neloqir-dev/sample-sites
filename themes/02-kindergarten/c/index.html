@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>くもまど幼稚園（見本・架空の園）｜C 園庭の写真から案内する案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mihon" role="note">見本（架空の幼稚園です）　名前・住所・電話・費用・日程はすべて作り物です</p>
+<header class="head">
+  <a class="logo" href="#top">くもまど幼稚園</a><nav class="gnav" aria-label="おもな案内"><a href="places.html">園の中</a><a href="day.html">一日</a><a href="cost.html">費用</a><a href="visit.html">見学</a></nav>
+  <a class="tel" href="tel:0000000000">00-0000-0000<small>見本の番号</small></a>
+  <a class="btn" href="#join">見学の日をえらぶ</a>
+</header>
+<main id="top">
+  <section class="guide" aria-labelledby="t">
+    <div class="guide-head">
+      <h1 id="t">空から、<br>園をのぞいてみる。</h1>
+      <p>知りたい所をおすと、くわしく見られます。</p>
+    </div>
+    <div class="map">
+      <img src="img/sky-map.jpg" alt="空から見た園。白い園舎の前に円い芝生の園庭があり、砂場、すべり台、給食室、畑、門、黄色いバスが見える">
+      <button type="button" class="pin" style="--x:45;--y:52" aria-controls="ans" data-k="day"><i aria-hidden="true"></i><span>一日の流れ</span></button>
+      <button type="button" class="pin" style="--x:49;--y:17" aria-controls="ans" data-k="late"><i aria-hidden="true"></i><span>預かり保育</span></button>
+      <button type="button" class="pin" style="--x:92;--y:36" aria-controls="ans" data-k="lunch"><i aria-hidden="true"></i><span>給食</span></button>
+      <button type="button" class="pin" style="--x:52;--y:86" aria-controls="ans" data-k="safe"><i aria-hidden="true"></i><span>安全とお迎え</span></button>
+      <button type="button" class="pin" style="--x:9;--y:76" aria-controls="ans" data-k="bus"><i aria-hidden="true"></i><span>通園バス</span></button>
+      <button type="button" class="pin" style="--x:88;--y:63" aria-controls="ans" data-k="fee"><i aria-hidden="true"></i><span>費用</span></button>
+    </div>
+    <div class="answers" id="ans" aria-live="polite">
+      <article id="k-day"><img src="img/sand.jpg" alt="砂場で、先生と園児3人が大きな山を作っている"><div><h2>一日の流れ</h2><p>午前中は、ずっと外で遊びます。雨の日も長ぐつで出ます。</p><ol class="times"><li><time>8:30</time>登園</li><li><time>9:30</time>外の時間</li><li><time>11:45</time>給食</li><li><time>13:15</time>絵本</li><li><time>14:00</time>降園</li></ol></div></article>
+      <article id="k-lunch"><img src="img/lunch.jpg" alt="園児4人と先生が、並んで給食を食べている"><div><h2>給食</h2><p>園の台所で作ります。月・火・木・金の週4日、水曜はお弁当の日です。</p><p>アレルギーのある子には別の献立を作り、お皿の色を変えて出します。</p></div></article>
+      <article id="k-late"><img src="img/book.jpg" alt="先生が大きな絵本を見せ、園児5人が見上げている"><div><h2>預かり保育</h2><p>朝 <time>7:30</time> から、夕方 <time>18:30</time> まで。<span class="nb">1時間 200円</span>です（見本の金額・税込）。</p><p>前の日の夕方までに言っていただければ、急な日もお預かりします。</p></div></article>
+      <article id="k-bus"><img src="img/bus.jpg" alt="園のバスの前で、先生が園児の手をとっている"><div><h2>通園バス</h2><p>北コースと南コースの2つ。<span class="nb">月 3,000円</span>です（見本の金額・税込）。</p><p>先生が1人乗ります。降りたあとは、運転手と先生の2人で席を見て回ります。</p></div></article>
+      <article id="k-safe"><img src="img/gate.jpg" alt="門の前で、しゃがんだ先生と園児が手を合わせている"><div><h2>安全とお迎え</h2><p>門は、いつも閉めています。お迎えは名札で確かめ、いつもとちがう方の時はお電話します。</p><p>子どもの写真は、保護者の同意がある物だけを載せます。</p></div></article>
+      <article id="k-fee"><img src="img/hat.jpg" alt="先生が、園児に黄色い帽子をかぶせている"><div><h2>費用</h2><p>入園の時に、<span class="nb">入園料 30,000円</span>と<span class="nb">制服 24,000円</span>。</p><p>毎月、<span class="nb">給食費 5,500円</span>。バスを使う方は <span class="nb">3,000円</span>。どれも見本の金額・税込です。</p></div></article>
+    </div>
+  </section>
+
+  <section id="join" class="join" aria-labelledby="join-t">
+    <figure><img src="img/teachers.jpg" alt="白いシャツと紺のエプロンの先生4人が、園庭にならんで笑っている" loading="lazy"></figure>
+    <div class="join-form">
+      <h2 id="join-t">見学の日をえらぶ</h2>
+      <p>1時間ほどの会です。お子さんは園庭で遊べます。当日は、担任の先生がご案内します。</p>
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>見学の日<em>必須</em></legend>
+          <div class="days">
+          <label><input type="radio" name="d" value="1月16日（土）"><span><b>1月16日</b>土曜 10:00</span></label>
+          <label><input type="radio" name="d" value="1月30日（土）"><span><b>1月30日</b>土曜 10:00</span></label>
+          <label><input type="radio" name="d" value="2月13日（土）"><span><b>2月13日</b>土曜 10:00</span></label>
+          </div>
+          <small class="err" id="d-err" role="alert"></small>
+        </fieldset>
+        <label class="fld">お電話番号<em>必須</em><small>例：00-0000-0000。前の日に、確かめのお電話をします</small><input type="tel" name="tel" autocomplete="tel" aria-describedby="tel-err"><small class="err" id="tel-err" role="alert"></small></label>
+        <button class="btn big">この日で申しこむ</button>
+        <p id="done" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="flow" aria-labelledby="flow-t">
+    <div>
+      <h2 id="flow-t">入園まで</h2>
+      <ol><li><b>見学</b><span>1月から2月。願書をお渡しします</span></li><li><b>申しこみ</b><span>2月末まで。先生と30分お話しします</span></li><li><b>入園</b><span>4月。はじめの2週間は午前だけです</span></li></ol>
+    </div>
+    <div>
+      <h2>行き方</h2>
+      <p>空見市 雲町 2-3（架空の住所）</p><p>空見駅から歩いて12分。駐車場は10台です。電話は <span class="nb">平日 9:00〜17:00</span>。</p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html" aria-current=page>トップ</a><a href="places.html">園の中</a><a href="day.html">一日</a><a href="cost.html">費用</a><a href="visit.html">見学</a></nav><p class="logo">くもまど幼稚園</p><p>このページは Web 制作の見本です。実在の園・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）で、写っている子どもと先生は実在しません。</p></footer>
+<script>
+(() => { // 園の写真の上の印をおすと、その答えだけを出す。JS が動かない時は、答えが全部ならんで見える
+  const pins = [...document.querySelectorAll('.pin')], box = document.getElementById('ans'); box.classList.add('js');
+  const show = k => { pins.forEach(p => p.setAttribute('aria-pressed', p.dataset.k === k)); box.querySelectorAll('article').forEach(a => a.classList.toggle('on', a.id === 'k-' + k)); };
+  pins.forEach(p => p.addEventListener('click', () => show(p.dataset.k))); show('day');
+})();
+</script>
+<script>
+(() => { // 見学の申しこみ
+  const f = document.getElementById('form'), $ = i => document.getElementById(i);
+  f.addEventListener('change', () => { if (f.d.value) $('d-err').textContent = ''; if (f.tel.value) { $('tel-err').textContent = ''; f.tel.removeAttribute('aria-invalid'); } });
+  f.addEventListener('submit', e => { e.preventDefault(); const tel = /^[0-9０-９\-ー－ ]{10,14}$/.test(f.tel.value.trim());
+    $('d-err').textContent = f.d.value ? '' : '見学の日を、ひとつえらんでください'; $('tel-err').textContent = tel ? '' : '電話番号を、10けたか11けたで入れてください'; tel ? f.tel.removeAttribute('aria-invalid') : f.tel.setAttribute('aria-invalid', 'true');
+    if (!f.d.value) { f.querySelector('input').focus(); return; } if (!tel) { f.tel.focus(); return; }
+    f.querySelector('button').disabled = true; $('done').textContent = `${f.d.value} 10:00 の見学を受けつけました。本番では、前の日に先生からお電話します。見本のため、送られていません。`; });
+})();
+</script>
+</body>
+</html>

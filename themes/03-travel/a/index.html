@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>宵渡 海ノ庭（見本・架空の宿）｜A 丸窓から月を見る案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <p class="mihon" role="note">見本（架空の宿です）　名前・住所・電話・料金はすべて作り物です</p>
+  <div class="head" data-over-photo>
+    <a class="logo" href="#top">宵渡<span>海ノ庭</span></a><nav class="gnav" aria-label="おもな案内"><a href="rooms.html">客室</a><a href="bath.html">湯</a><a href="dining.html">食事</a><a href="stay.html">行き方と予約</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="t">
+    <div class="hero-img" role="img" aria-label="暗い畳の部屋。大きな丸窓の向こうに、松の枝と月あかりの海が見える"></div>
+    <div class="hero-text" data-over-photo>
+      <h1 id="t">灯りは、<br>海のほうへ。</h1>
+      <p>岬に七室だけの宿</p>
+    </div>
+  </section>
+
+  <form id="book" class="book" novalidate>
+    <label>お着き<input type="date" name="date" aria-describedby="msg"></label>
+    <label>泊数<select name="n"><option value="1">1泊</option><option value="2" selected>2泊</option><option value="3">3泊</option></select></label>
+    <label>人数<select name="p"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option></select></label>
+    <button>空きを見る</button>
+    <p id="msg" role="status">1泊2食、お一人 86,000円から（見本の料金・税とサービス料こみ）</p>
+  </form>
+
+  <section class="word">
+    <p>時計は、お部屋に置いていません。<br>日が落ちたら灯りをともし、<br>月が動いたら、もう一度湯へ。</p>
+  </section>
+
+  <section id="rooms" class="rooms" aria-labelledby="rooms-t">
+    <img src="img/room.jpg" alt="低い寝台のある客室。大きな窓の外に、月と海が見える" loading="lazy">
+    <div class="rooms-text">
+      <h2 id="rooms-t">客室</h2>
+      <p>七室すべてが、海を向いています。</p>
+      <ul>
+        <li><h3>汀<small>みぎわ、4室</small></h3><p>62㎡、檜の内湯</p><p class="yen"><span class="nb">86,000円</span></p></li>
+        <li><h3>沖<small>おき、2室</small></h3><p>84㎡、石の露天</p><p class="yen"><span class="nb">124,000円</span></p></li>
+        <li><h3>離れ 月代<small>つきしろ、1室</small></h3><p>130㎡、露天と水盤</p><p class="yen"><span class="nb">210,000円</span></p></li>
+      </ul>
+      <p class="fine">1泊2食、お一人の料金です。<span class="nb">見本の料金・税とサービス料こみ</span></p>
+    </div>
+  </section>
+
+  <section id="bath" class="bath" aria-labelledby="bath-t">
+    <img src="img/bath.jpg" alt="海と月に面した、湯気の立つ石の露天風呂" loading="lazy">
+    <div><h2 id="bath-t">湯</h2><p>海面と同じ高さに見えるように、湯船の縁を低く切りました。夜中の三時でも、湯は張ってあります。</p></div>
+  </section>
+
+  <section id="dining" class="dining" aria-labelledby="dining-t">
+    <div><h2 id="dining-t">食事</h2><p>朝の市で決まるので、献立は書いておきません。苦手な物だけ、前の日までにお聞かせください。</p></div>
+    <img src="img/kaiseki.jpg" alt="ゆがんだ縁の黒い器に、もみじを添えた三品。となりに湯気の立つ椀" loading="lazy">
+  </section>
+
+  <section id="access" class="access" aria-labelledby="access-t">
+    <img src="img/veranda.jpg" alt="夜明け前の縁側。座布団と鉄瓶の向こうに、静かな海" loading="lazy">
+    <div>
+      <h2 id="access-t">行き方</h2>
+      <ol>
+        <li><b>南灯空港</b><span>お迎えの車で、およそ40分。送迎に料金はかかりません</span></li>
+        <li><b>海ノ庭</b><span>南灯町 岬 7（架空の住所）</span></li>
+      </ol>
+      <p>お着きは <span class="nb">15:00 から</span>、お発ちは <span class="nb">12:00 まで</span>。<br>電話 <span class="nb">00-0000-0000</span><br>見本の番号、9:00〜20:00</p>
+      <a class="btn" href="#book">日にちをえらぶ</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html" aria-current=page>トップ</a><a href="rooms.html">客室</a><a href="bath.html">湯</a><a href="dining.html">食事</a><a href="stay.html">行き方と予約</a></nav><p class="foot-name">宵渡　海ノ庭</p><p>このページは Web 制作の見本です。実在の宿・会社とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script>
+(() => {
+  const f = document.getElementById('book'), msg = document.getElementById('msg'), d = new Date();
+  f.date.min = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  f.addEventListener('submit', e => { e.preventDefault();
+    if (!f.date.value || f.date.value < f.date.min) { msg.textContent = 'お着きの日を、きょうより後でえらんでください'; f.date.setAttribute('aria-invalid', 'true'); f.date.focus(); return; }
+    f.date.removeAttribute('aria-invalid'); const [, m, day] = f.date.value.split('-').map(Number), n = +f.n.value, p = +f.p.value;
+    msg.textContent = `${m}月${day}日から${n}泊・${p}名：汀が空いています。合計 ${(86000 * n * p).toLocaleString('ja-JP')}円（税とサービス料こみ）。見本のため、空きも料金も作り物で、予約はできません。`; });
+})();
+</script>
+</body>
+</html>

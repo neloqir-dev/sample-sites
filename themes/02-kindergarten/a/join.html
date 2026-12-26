@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>入園のご案内｜くもまど幼稚園（見本・架空の園）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sub">
+<p class="mihon" role="note">見本（架空の幼稚園です）　名前・住所・電話・費用・日程はすべて作り物です</p>
+<header class="head">
+  <a class="logo" href="index.html">くもまど幼稚園</a>
+  <nav aria-label="おもな案内"><a href="day.html">一日と一年</a><a href="life.html">先生とくらし</a><a href="join.html" aria-current=page>入園</a><a href="visit.html">見学・行き方</a></nav>
+  <a class="btn" href="visit.html#form">見学を申しこむ</a>
+  <details class="menu"><summary>メニュー</summary><div><a href="index.html">トップ</a><a href="day.html">一日と一年</a><a href="life.html">先生とくらし</a><a href="join.html" aria-current=page>入園</a><a href="visit.html">見学・行き方</a></div></details>
+</header>
+<main id="top">
+  <section class="title"><h1>入園まで、<br class="sp">五つのこと</h1><p>2027年度の入園のご案内です。見学がまだの方も、お申しこみいただけます。</p></section>
+  <section class="steps" aria-label="入園までの流れ"><ol>
+    <li><time>2月13日（土）まで</time><h2>見に来る</h2><p>見学会は3回。園庭で遊んで帰れます。</p><a href="visit.html#form">見学を申しこむ</a></li>
+    <li><time>2月1日（月）〜20日（土）</time><h2>願書を出す</h2><p>園の受付か、郵便で。早い順ではありません。</p></li>
+    <li><time>2月27日（土）</time><h2>会って話す</h2><p>親子で20分ほど。テストはしません。好きな遊びを教えてください。</p></li>
+    <li><time>3月13日（土）</time><h2>説明会</h2><p>制服の大きさを合わせて、持ち物をお渡しします。</p></li>
+    <li><time>4月9日（金）</time><h2>入園式</h2><p>園庭で、空を見上げて写真をとります。雨ならホールで。</p></li></ol></section>
+  <section class="seats" aria-labelledby="s"><h2 id="s">募集する人数</h2><dl><div><dt>3歳</dt><dd>36<small>名</small></dd></div><div><dt>4歳</dt><dd>6<small>名</small></dd></div><div><dt>5歳</dt><dd>4<small>名</small></dd></div></dl></section>
+  <section class="fees" aria-labelledby="f"><div><h2 id="f">毎月のお金</h2><p>使う物をえらぶと、合計が出ます。入園の時だけ、入園料 30,000円と制服 24,000円がかかります。</p><p class="small">どれも見本の金額で、税込です。保育料は、国の無償化の対象という設定にしています。</p></div>
+    <form id="fee"><label><input type="checkbox" checked disabled><span>保育料</span><b>0円</b></label><label><input type="checkbox" checked data-y="5500"><span>給食費</span><b>5,500円</b></label><label><input type="checkbox" data-y="3000"><span>通園バス</span><b>3,000円</b></label><label><input type="number" id="h" min="0" max="80" value="0" inputmode="numeric"><span>時間の預かり保育</span><b>1時間 200円</b></label><p>1か月に <output id="sum">5,500円</output></p></form></section>
+  <section class="qa" aria-labelledby="q"><h2 id="q">よく聞かれること</h2>
+    <details><summary>おむつが、まだ取れていません</summary><p>そのまま入園できます。取れる時期は、一人ずつちがいます。</p></details>
+    <details><summary>年の途中でも入れますか</summary><p>空きがあれば、毎月1日から入れます。お電話でお聞きください。</p></details>
+    <details><summary>仕事をしていても通えますか</summary><p>預かり保育が 7:30 から 18:30 まであり、夏休みも開いています。お盆の3日間と年末年始はお休みです。</p></details>
+    <details><summary>発達のことで相談したい</summary><p>願書の前に、園長と看護師がお話をうかがいます。見学の申しこみに、一言そえてください。</p></details></section>
+</main>
+<footer class="foot"><p>くもまど幼稚園</p><nav aria-label="ページの一覧"><a href="index.html">トップ</a><a href="day.html">一日と一年</a><a href="life.html">先生とくらし</a><a href="join.html">入園</a><a href="visit.html">見学・行き方</a></nav><p>このページは Web 制作の見本です。実在の園・団体とは関係ありません。写真は生成した画像で、写っている子どもと先生は実在しません。</p></footer>
+<script>
+(() => { const f = document.getElementById('fee'), h = document.getElementById('h');
+  const draw = () => { const hours = Math.min(80, Math.max(0, Math.floor(+h.value || 0))); const s = [...f.querySelectorAll('[data-y]')].reduce((a, i) => a + (i.checked ? +i.dataset.y : 0), hours * 200); document.getElementById('sum').textContent = s.toLocaleString('ja-JP') + '円'; };
+  f.addEventListener('input', draw); f.addEventListener('submit', e => e.preventDefault()); h.addEventListener('change', () => { h.value = Math.min(80, Math.max(0, Math.floor(+h.value || 0))); draw(); }); draw(); })();
+</script>
+</body>
+</html>

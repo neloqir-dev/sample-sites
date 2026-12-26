@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ことばの帳面｜くもまど幼稚園（見本・架空）｜B</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-words">
+<header class="top"><p class="mihon" role="note">見本（架空の幼稚園です）　子どもの言葉・名前・住所・電話・費用・日程はすべて作り物です</p><div class="head"><a class="logo" href="index.html">くもまど幼稚園</a><nav class="gnav" aria-label="おもな案内"><a href="day.html">一日</a><a href="words.html" aria-current=page>ことば</a><a href="join.html">入園</a><a href="visit.html">見学</a></nav><a class="btn" href="visit.html">見学を申しこむ</a></div></header>
+<main id="top">
+<section class="hi"><h1>ことばの帳面</h1><p>先生はエプロンに、小さな帳面を入れています。聞こえた言葉を、そのまま書いておくためです。</p></section><form id="f"><fieldset class="filter"><legend>聞きたい話</legend><div class="picks"><label><input type="radio" name="k" value="all" checked><span>全部</span></label><label><input type="radio" name="k" value="sora"><span>空と天気</span></label><label><input type="radio" name="k" value="ikimono"><span>虫と葉っぱ</span></label><label><input type="radio" name="k" value="gohan"><span>ごはん</span></label><label><input type="radio" name="k" value="tomo"><span>ともだち</span></label></div></fieldset></form><ul class="wall" aria-live="polite"><li class="big sky" data-k="sora"><blockquote>くもって、<br>たべたら<br>あまいかな。</blockquote><p class="who">4歳、園庭で</p></li><li class="small ph" data-k="sora"><img src="img/up.jpg" alt="空を指さして見上げる園児" loading="lazy"></li><li class="small ph" data-k="ikimono"><img src="img/ant.jpg" alt="しゃがんで虫めがねをのぞく園児" loading="lazy"></li><li class="big grass" data-k="ikimono"><blockquote>ありさんも、<br>おひるごはん<br>まってるの？</blockquote><p class="who">3歳、給食の前に</p></li><li class="sun" data-k="tomo"><blockquote>けんかしたけど、<br>もうわすれた。</blockquote><p class="who">4歳、すべり台で</p></li><li class="cloud" data-k="gohan"><blockquote>おかわりは、<br>おなかがいった。</blockquote><p class="who">5歳、カレーの日に</p></li><li class="big sky" data-k="sora"><blockquote>あめのひは、<br>みずたまりが<br>ひらくひ。</blockquote><p class="who">5歳、長ぐつで</p></li><li class="small ph" data-k="sora"><img src="img/rain.jpg" alt="黄色い傘と長ぐつの園児" loading="lazy"></li><li class="leaf" data-k="ikimono"><blockquote>はっぱがねむくて、<br>あかくなった。</blockquote><p class="who">3歳、11月に</p></li><li class="grass" data-k="tomo"><blockquote>てを つないだら、<br>あったかいの<br>はんぶんこ。</blockquote><p class="who">4歳、散歩で</p></li><li class="small ph fill" data-k="gohan"><img src="img/lunch.jpg" alt="園児4人と先生が、並んで給食を食べている" loading="lazy"></li><li class="big sun" data-k="gohan"><blockquote>みかんのなかに、<br>おひさまの<br>まくらがある。</blockquote><p class="who">5歳、冬のおやつに</p></li></ul><section class="pad split" style="padding-top:0"><h2>卒園の日に、<br>一冊にして渡します</h2><p>3年分の言葉を、先生がまとめます。このページにのせるのは、保護者の同意がある物だけです。</p></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="day.html">一日</a><a href="words.html" aria-current=page>ことば</a><a href="join.html">入園</a><a href="visit.html">見学</a></nav><p class="logo">くもまど幼稚園</p><p>このページは Web 制作の見本です。実在の園・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）で、写っている子どもと先生は実在しません。言葉も作り物です。</p></footer>
+<script>
+(() => {
+  const f = document.getElementById('f'), li = [...document.querySelectorAll('.wall li')]; f.addEventListener('change', () => li.forEach(x => { x.hidden = f.k.value !== 'all' && x.dataset.k !== f.k.value; }));
+})();
+</script>
+</body>
+</html>

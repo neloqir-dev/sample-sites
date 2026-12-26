@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja" class="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>入場券｜百灯の丘（見本・架空のイルミネーション）｜C コンセントをさす案</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-ticket">
+<p class="mihon" role="note">見本（架空の催しです）　名前・住所・電話・料金・日程はすべて作り物です</p>
+<header class="head"><a class="logo" href="index.html">百灯の丘</a><nav class="nav" aria-label="ページ"><a href="make.html">つくる</a><a href="family.html">家族</a><a href="visit.html">行き方</a><a href="ticket.html" aria-current="page">入場券</a></nav></header>
+<main>
+  <section class="book"><div class="bk"><h1>ついている日を、<br>えらぶ。</h1><div class="cal" id="cal"><div class="cal-h"><button type="button" id="cal-prev" aria-label="前の月">‹</button><p id="cal-name" aria-live="polite"></p><button type="button" id="cal-next" aria-label="次の月">›</button></div><div class="days" id="cal-days"></div><p id="cal-say" class="cal-say" aria-live="polite"></p></div><p class="fine">消えている電球は、休みの日と、もう終わった日です。</p></div><form id="f" novalidate>
+      <label class="fld">日にち<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"><small class="err" id="date-err" role="alert"></small></label>
+      <fieldset class="slots"><legend>入る時刻</legend><label><input type="radio" name="slot" value="17:00" checked><span>17:00</span></label><label><input type="radio" name="slot" value="18:00"><span>18:00</span></label><label><input type="radio" name="slot" value="19:00"><span>19:00</span></label><label><input type="radio" name="slot" value="20:00"><span>20:00</span></label><label><input type="radio" name="slot" value="21:00"><span>21:00</span></label></fieldset>
+      <div class="two"><label class="fld">おとな<small>1,800円</small><select name="adult"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><label class="fld">小・中学生<small>900円</small><select name="child"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+      <label class="fld">メール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required autocomplete="email" data-err="メールの形を確かめてください" aria-describedby="mail-err"><small class="err" id="mail-err" role="alert"></small></label>
+      <p class="sum" aria-live="polite"><b id="sum"></b><small>小学校へ入る前のお子さんは無料。<span class="nb">見本の料金・税込</span></small></p>
+      <button class="btn send">この夜にする</button><p class="done" role="status"></p>
+    </form></section>
+</main>
+<footer class="foot"><p>百灯の丘</p><p>このページは Web 制作の見本です。実在の催し・施設とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script src="form.js"></script>
+<script src="ticket.js"></script>
+<script src="sub.js"></script>
+</body>
+</html>

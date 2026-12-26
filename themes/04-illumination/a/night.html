@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>回り方｜百灯の丘（見本・架空のイルミネーション）｜A 光の中を歩く案</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-night">
+<p class="mihon" role="note">見本（架空の催しです）　名前・住所・電話・料金・日程はすべて作り物です</p>
+<header class="head"><a class="logo" href="index.html">百灯の丘</a><nav class="nav" aria-label="ページ"><a href="path.html">場所</a><a href="night.html" aria-current="page">回り方</a><a href="visit.html">行き方</a><a href="ticket.html">入場券</a></nav></header>
+<main>
+  <section class="peek" id="peek"><canvas id="cv" data-at="0" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div><h1>何時に、<br>どこにいるか。</h1></section>
+  <section class="planner"><form id="plan" class="ask"><fieldset class="slots"><legend>入る時刻</legend><label><input type="radio" name="in" value="17:00"><span>17:00</span></label><label><input type="radio" name="in" value="18:00" checked><span>18:00</span></label><label><input type="radio" name="in" value="19:00"><span>19:00</span></label><label><input type="radio" name="in" value="20:00"><span>20:00</span></label><label><input type="radio" name="in" value="21:00"><span>21:00</span></label></fieldset>
+      <fieldset class="slots pace"><legend>歩く早さ</legend><label><input type="radio" name="pace" value="1.4"><span>ゆっくり</span></label><label><input type="radio" name="pace" value="1" checked><span>ふつう</span></label><label><input type="radio" name="pace" value=".75"><span>少し急ぐ</span></label></fieldset>
+      <label class="chk"><input type="checkbox" id="shop" checked><i aria-hidden="true"></i><span>夜店に 20分、寄る</span></label>
+      <p class="end"><small>歩き終わり</small><b id="plan-end"></b></p><p id="plan-note" aria-live="polite"></p><a class="btn" id="plan-link" href="ticket.html">この時刻の券をえらぶ</a></form>
+    <div><p class="hint">時刻をおすと、上の景色がその場所に変わります。</p><ol id="plan-out" class="line"></ol></div></section>
+</main>
+<footer class="foot"><p>百灯の丘</p><p>このページは Web 制作の見本です。実在の催し・施設とは関係ありません。光の絵は、計算で描いています。</p></footer>
+<script src="form.js"></script>
+<script src="ticket.js"></script>
+<script src="hill.js"></script>
+<script src="sub.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>宵渡 夜間飛行（見本・架空の航空会社）｜B 窓の外の夜が明けていく案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mihon" role="note">見本（架空の航空会社です）　名前・便・空港・料金はすべて作り物です</p>
+<header class="head"><a class="logo" href="#top">宵渡<span>夜間飛行</span></a><nav class="gnav" aria-label="おもな案内"><a href="cabin.html">客室</a><a href="night.html">夜</a><a href="ground.html">空港</a><a href="book.html">予約</a></nav><a class="btn" href="#seat">席をえらぶ</a></header>
+<main id="top">
+  <section class="hero" aria-labelledby="t">
+    <div class="earth" aria-hidden="true"><i></i></div>
+    <div class="hero-text">
+      <h1 id="t">眠っているあいだに、<br>夜が明ける。</h1>
+      <p>東都から北灯へ。八席だけの、夜の便です。</p>
+    </div>
+    <div class="route">
+      <p><b>23:40</b><span>東都を出発</span></p>
+      <p class="dur">6時間35分</p>
+      <p><b>6:15</b><span>北灯に到着</span></p>
+    </div>
+  </section>
+
+  <section class="night" aria-label="夜の過ごし方">
+    <div class="window" aria-hidden="true"><img src="img/w1.jpg" alt="" class="on"><img src="img/w2.jpg" alt=""><img src="img/w3.jpg" alt="" class="dim"><img src="img/w4.jpg" alt=""><img src="img/w5.jpg" alt=""></div>
+    <div class="steps">
+      <article><img src="img/w1.jpg" alt="窓の外、街の灯りが下に広がる"><div><time>23:40</time><h2>離陸</h2><p>街が小さくなるころ、客室の灯りを落とします。</p></div></article>
+      <article><img src="img/w2.jpg" alt="窓の外、雲の上に月"><div><time>0:20</time><h2>夜食</h2><p>温かい椀をひとつ。いらない方には、声をかけません。</p></div></article>
+      <article><img src="img/w3.jpg" alt="窓の外、星だけの空" class="dim"><div><time>1:00</time><h2>眠り</h2><p>席は、まっすぐな 200cm の寝台になります。扉を閉めれば、ひとりの部屋です。</p></div></article>
+      <article><img src="img/w4.jpg" alt="窓の外、地平線が赤くなる"><div><time>5:10</time><h2>目ざめ</h2><p>音ではなく、灯りで起こします。窓の外の色に合わせて、10分かけて明るく。</p></div></article>
+      <article><img src="img/w5.jpg" alt="窓の外、雲の上に朝日"><div><time>6:15</time><h2>北灯</h2><p>荷物は、お泊まりの宿へ先に。手ぶらで朝の町へどうぞ。</p></div></article>
+    </div>
+  </section>
+
+  <figure class="suites"><img src="img/suites.jpg" alt="丸い天井に灯りがそう、暗い客室。通路の両がわに、壁で囲まれた席がならぶ" loading="lazy"><figcaption>通路をはさんで、一列に二席。どの席にも、窓と扉があります。</figcaption></figure>
+
+  <section id="seat" class="seat" aria-labelledby="seat-t">
+    <div class="seat-head">
+      <h2 id="seat-t">席をえらぶ</h2>
+      <p class="price">片道 <b>248,000円</b><small>見本の料金・税込</small></p>
+    </div>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>1から4が列、A が左の窓、K が右の窓です</legend>
+        <div class="cabin" id="cabin"></div>
+      </fieldset>
+      <p id="msg" role="status">空いている席をおしてください</p>
+      <div class="go">
+        <label>出発の日<input type="date" name="date" aria-describedby="date-err"></label>
+        <button class="btn">この席を予約する</button>
+      </div>
+      <p id="date-err" class="err" role="alert"></p>
+      <p id="done" role="status"></p>
+    </form>
+  </section>
+
+  <section class="notes" aria-label="ご案内">
+    <dl>
+      <div><dt>ラウンジ</dt><dd>東都空港 4階、<span class="nb">21:30 から</span>。<span class="nb">シャワーが3室</span>あります。</dd></div>
+      <div><dt>荷物</dt><dd><span class="nb">32kg までを 3個</span>。北灯の宿まで無料で届けます。</dd></div>
+      <div><dt>変更</dt><dd>出発の <span class="nb">24時間前まで</span>、何度でも無料です。</dd></div>
+      <div><dt>電話</dt><dd><span class="nb">00-0000-0000</span><br>見本の番号、24時間</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html" aria-current=page>トップ</a><a href="cabin.html">客室</a><a href="night.html">夜</a><a href="ground.html">空港</a><a href="book.html">予約</a></nav><p class="foot-name">宵渡　夜間飛行</p><p>このページは Web 制作の見本です。実在の航空会社・空港とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script>
+(() => { // 席の表：とれない席はここだけ直す
+  const TAKEN = ['2A', '3K'], $ = i => document.getElementById(i), box = $('cabin'), msg = $('msg'), f = $('form'), d = new Date();
+  for (let r = 1; r <= 4; r++) for (const c of ['A', 'K']) { const id = r + c, off = TAKEN.includes(id);
+    const l = document.createElement('label'); l.className = 'c' + c; l.innerHTML = `<input type="radio" name="s" value="${id}"${off ? ' disabled' : ''}><span>${id}${off ? '<small>予約済</small>' : ''}</span>`; box.append(l); }
+  box.addEventListener('change', e => { msg.textContent = e.target.value + ' ' + (e.target.value.endsWith('A') ? '左の窓。離陸のあと、街の灯りが見えます' : '右の窓。朝日が見えます'); });
+  f.date.min = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  f.addEventListener('submit', e => { e.preventDefault(); $('date-err').textContent = '';
+    if (!f.s.value) { msg.textContent = '先に、空いている席をひとつえらんでください'; box.querySelector('input:not(:disabled)').focus(); return; }
+    if (!f.date.value || f.date.value < f.date.min) { $('date-err').textContent = '出発の日を、きょうより後でえらんでください'; f.date.focus(); return; }
+    const [, m, day] = f.date.value.split('-').map(Number); f.querySelector('button').disabled = true;
+    $('done').textContent = `${m}月${day}日 23:40 発、${f.s.value} の席で受けつけました。本番では、このあとお支払いに進みます。見本のため、予約も支払いもされていません。`; });
+  // 窓：いま読んでいる時刻の空にかわる
+  const art = [...document.querySelectorAll('.steps article')], win = [...document.querySelectorAll('.window img')];
+  const sky = () => { let i = 0; art.forEach((a, k) => { if (a.getBoundingClientRect().top < innerHeight * .62) i = k; }); win.forEach((w, k) => w.classList.toggle('on', k === i)); art.forEach((a, k) => a.classList.toggle('now', k === i)); };
+  addEventListener('scroll', sky, { passive: true }); addEventListener('resize', sky); sky();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>百灯の丘（見本・架空のイルミネーション）｜A 光の中を歩く案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mihon" role="note">見本（架空の催しです）　名前・住所・電話・料金・日程はすべて作り物です</p>
+<header class="head"><a class="logo" href="#top">百灯の丘</a><nav class="nav" aria-label="ページ"><a href="path.html">場所</a><a href="night.html">回り方</a><a href="visit.html">行き方</a><a href="ticket.html">入場券</a></nav></header>
+<main id="top">
+  <section class="walk" id="walk" aria-label="イルミネーションの中を歩く。入口から欅の並木、光の回廊、鏡の池、大きな木を通り、丘の上から全体を見る">
+    <div class="stage">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <ol class="says">
+        <li class="on"><h1>十七時。<br>ひとつ残らず、灯る。</h1><p id="tonight">毎晩 17:00 に点灯します</p></li>
+        <li><h2>欅の並木</h2><p>入口から 60m。枝の先まで、一球ずつ手で巻きました。</p></li>
+        <li><h2>光の回廊</h2><p>44m。奥へ進むほど、灯りの色が変わります。</p></li>
+        <li><h2>鏡の池</h2><p>風のない夜は、灯りが倍になります。</p></li>
+        <li><h2>丘の一本</h2><p>高さ 26m。真下まで行って、見上げてください。</p></li>
+        <li><h2>歩いてきた道が、<br>ひとつの灯りに。</h2><p>全部で 1.2km、ゆっくり歩いて 70分。</p><a class="btn" href="#go">入場券をえらぶ</a></li>
+      </ol>
+      <ol class="cord" id="cord" aria-label="歩く道"></ol>
+      <div class="box">
+        <button type="button" class="sw" id="sw" aria-pressed="true"><i aria-hidden="true"></i><span>灯りを消す</span></button>
+        <fieldset class="tone"><legend>灯りの色</legend>
+          <label><input type="radio" name="tone" value="0" checked><i style="--c:#ffb648"></i><span>琥珀</span></label><label><input type="radio" name="tone" value="1"><i style="--c:#dfeaff"></i><span>雪</span></label><label><input type="radio" name="tone" value="2"><i style="--c:#ff7f9e"></i><span>梅</span></label><label><input type="radio" name="tone" value="3"><i style="--c:#58e0c0"></i><span>極光</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="night" aria-labelledby="n-t">
+    <h2 id="n-t">一晩の流れ</h2>
+    <ol class="rope">
+      <li><b>17:00</b><span>点灯</span><small>入口の前で、いっしょに数えます</small></li>
+      <li><b>21:00</b><span>入場はここまで</span><small>一周 70分なので、早めが安心です</small></li>
+      <li><b>22:00</b><span>消灯</span><small>夜店は 21:30 まで</small></li>
+      <li><b>22:20</b><span>最後のバス</span><small>灯見駅ゆき。<span class="nb">これより後はありません</span></small></li>
+    </ol>
+  </section>
+
+  <section class="go" id="go" aria-labelledby="go-t">
+    <div class="lead"><h2 id="go-t">来る夜を<br>えらぶ。</h2><p>2026年11月20日（金）から<br>2027年2月28日（日）まで。<br>水曜と1月1日は休みです。</p></div>
+    <form id="f" novalidate>
+      <label class="fld">日にち<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"><small class="err" id="date-err" role="alert"></small></label>
+      <fieldset class="slots"><legend>入る時刻</legend><label><input type="radio" name="slot" value="17:00" checked><span>17:00</span></label><label><input type="radio" name="slot" value="18:00"><span>18:00</span></label><label><input type="radio" name="slot" value="19:00"><span>19:00</span></label><label><input type="radio" name="slot" value="20:00"><span>20:00</span></label><label><input type="radio" name="slot" value="21:00"><span>21:00</span></label></fieldset>
+      <div class="two"><label class="fld">おとな<small>1,800円</small><select name="adult"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><label class="fld">小・中学生<small>900円</small><select name="child"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+      <label class="fld">メール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required autocomplete="email" data-err="メールの形を確かめてください" aria-describedby="mail-err"><small class="err" id="mail-err" role="alert"></small></label>
+      <p class="sum" aria-live="polite"><b id="sum"></b><small>小学校へ入る前のお子さんは無料。見本の料金・税込</small></p>
+      <button class="btn send">この夜にする</button><p class="done" role="status"></p>
+    </form>
+  </section>
+
+  <section class="know" aria-labelledby="k-t">
+    <h2 id="k-t">出かける<br>前に</h2>
+    <dl>
+      <div><dt>雨と雪の日</dt><dd>そのまま灯します。風が強い日だけ休み、15:00 までにこのページで知らせます。券の代金は全部お返しします。</dd></div>
+      <div><dt>行けなくなったら</dt><dd>前の日の 23:59 まで、日にちを何度でも変えられます。</dd></div>
+      <div><dt>犬</dt><dd>短いひもでいっしょに歩けます。夜店の中だけ、抱いてください。</dd></div>
+      <div><dt>車いす・ベビーカー</dt><dd>道はすべて舗装で、段差はありません。貸し出しは入口で、無料です。</dd></div>
+      <div><dt>支払い</dt><dd>券も夜店も、現金とカードの両方が使えます。</dd></div>
+      <div><dt>バス</dt><dd>灯見駅の東口から 10分、無料。16:30 から 20分ごとに出ます。</dd></div>
+      <div><dt>車</dt><dd>300台、1台 1,000円。土日は満車になるので、バスが早く着きます。</dd></div>
+      <div><dt>場所・電話</dt><dd>灯見市 百灯 1-1（架空の住所）<br><span class="nb">00-0000-0000</span>（見本の番号、13:00〜21:00）</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="foot"><p>百灯の丘</p><p>このページは Web 制作の見本です。実在の催し・施設とは関係ありません。光の絵は、計算で描いています。</p></footer>
+<script src="form.js"></script>
+<script src="ticket.js"></script>
+<script src="hill.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>見本サイト 4つの題・16の案</title>
+<style>
+:root { --ink: #1b1f24; --line: #c9ced4; --pad: clamp(16px, 4vw, 56px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef0f2; color: var(--ink); font: 400 16px/1.8 "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", system-ui, sans-serif; overflow-wrap: anywhere; }
+header, section, footer { padding: 0 var(--pad); }
+header { padding-top: clamp(28px, 4vw, 56px); padding-bottom: 8px; }
+h1 { margin: 0; font-size: clamp(24px, 3vw, 40px); line-height: 1.4; } header p { margin: 6px 0 0; }
+section { padding-top: clamp(32px, 4vw, 56px); }
+.th { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; border-top: 2px solid var(--ink); padding-top: 10px; margin-bottom: 16px; }
+h2 { margin: 0; font-size: 24px; line-height: 1.5; } .th p { margin: 0; }
+.row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); }
+@media (min-width: 1000px) { .row:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.row a { display: block; color: inherit; text-decoration: none; }
+.shots { display: grid; grid-template-columns: 1fr 21.5%; gap: 8px; align-items: end; }
+.shots img { display: block; width: 100%; border: 1px solid var(--line); background: #fff; }
+.pc { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; } .sp { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+h3 { margin: 12px 0 0; font-size: 18px; line-height: 1.5; } a:hover h3 { text-decoration: underline; text-underline-offset: 5px; }
+.row p { margin: 4px 0 0; font-size: 15px; line-height: 1.75; }
+a:focus-visible { outline: 3px solid #0b63c5; outline-offset: 6px; }
+footer { padding-top: 48px; padding-bottom: 40px; font-size: 14px; }
+@media (max-width: 1180px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; } }
+@media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 32px; } }
+</style>
+</head>
+<body>
+<header><h1>見本サイト　<span style="display:inline-block">4つの題・16の案</span></h1><p>すべて架空の施設と催しです。名前・住所・電話・料金は作り物です。画像を押すと、その案が開きます。</p></header>
+<main>
+<section aria-labelledby="01-aquarium"><div class="th"><h2 id="01-aquarium">水族館</h2><p>黒を基調に、水の光だけで見せる</p></div><div class="row">
+<a href="01-aquarium/a/index.html"><span class="shots"><img class="pc" src="thumbs/01-aquarium-a-pc.jpg" alt="水族館 A案のパソコンの画面"><img class="sp" src="thumbs/01-aquarium-a-sp.jpg" alt="水族館 A案のスマホの画面"></span><h3>A　大きな水槽</h3><p>写真1枚の静けさで引きこむ。夜の来館へつなげる。下に4ページ</p></a>
+<a href="01-aquarium/b/index.html"><span class="shots"><img class="pc" src="thumbs/01-aquarium-b-pc.jpg" alt="水族館 B案のパソコンの画面"><img class="sp" src="thumbs/01-aquarium-b-sp.jpg" alt="水族館 B案のスマホの画面"></span><h3>B　夜の海</h3><p>光るくらげから始まる。写真のふちが、闇の海にとけていく。下に4ページ</p></a>
+<a href="01-aquarium/c/index.html"><span class="shots"><img class="pc" src="thumbs/01-aquarium-c-pc.jpg" alt="水族館 C案のパソコンの画面"><img class="sp" src="thumbs/01-aquarium-c-sp.jpg" alt="水族館 C案のスマホの画面"></span><h3>C　海面から1,000mへ</h3><p>下へ読むほど深くもぐり、画面も暗くなる。下に4ページ</p></a>
+<a href="01-aquarium/d/index.html"><span class="shots"><img class="pc" src="thumbs/01-aquarium-d-pc.jpg" alt="水族館 D案のパソコンの画面"><img class="sp" src="thumbs/01-aquarium-d-sp.jpg" alt="水族館 D案のスマホの画面"></span><h3>D　息を止めて、千メートル</h3><p>動く案。四千匹の群れと光るくらげの中を、0m から 1,000m まで降りる。つまみで海の音をきく。下に4ページ</p></a>
+</div></section>
+<section aria-labelledby="02-kindergarten"><div class="th"><h2 id="02-kindergarten">幼稚園</h2><p>白い地と青い空、子どもたちと先生</p></div><div class="row">
+<a href="02-kindergarten/a/index.html"><span class="shots"><img class="pc" src="thumbs/02-kindergarten-a-pc.jpg" alt="幼稚園 A案のパソコンの画面"><img class="sp" src="thumbs/02-kindergarten-a-sp.jpg" alt="幼稚園 A案のスマホの画面"></span><h3>A　大きな空</h3><p>空の下を走る園児から始まり、園の一日を写真で追う。下に4ページ</p></a>
+<a href="02-kindergarten/b/index.html"><span class="shots"><img class="pc" src="thumbs/02-kindergarten-b-pc.jpg" alt="幼稚園 B案のパソコンの画面"><img class="sp" src="thumbs/02-kindergarten-b-sp.jpg" alt="幼稚園 B案のスマホの画面"></span><h3>B　子どもの言葉</h3><p>青い空に、子どものひとことを大きな字で。下に4ページ</p></a>
+<a href="02-kindergarten/c/index.html"><span class="shots"><img class="pc" src="thumbs/02-kindergarten-c-pc.jpg" alt="幼稚園 C案のパソコンの画面"><img class="sp" src="thumbs/02-kindergarten-c-sp.jpg" alt="幼稚園 C案のスマホの画面"></span><h3>C　空から見た園</h3><p>上から見た園の写真を押すと、知りたい6つに答える。下に4ページ</p></a>
+<a href="02-kindergarten/d/index.html"><span class="shots"><img class="pc" src="thumbs/02-kindergarten-d-pc.jpg" alt="幼稚園 D案のパソコンの画面"><img class="sp" src="thumbs/02-kindergarten-d-sp.jpg" alt="幼稚園 D案のスマホの画面"></span><h3>D　そとへ いこう</h3><p>動く案。写真の玉をつかんで投げる。長い道をバスが走り、天気をかえられる。下に4ページ</p></a>
+</div></section>
+<section aria-labelledby="03-travel"><div class="th"><h2 id="03-travel">旅（宿・飛行機）</h2><p>黒を基調に、夜の灯りで見せる</p></div><div class="row">
+<a href="03-travel/a/index.html"><span class="shots"><img class="pc" src="thumbs/03-travel-a-pc.jpg" alt="旅（宿・飛行機） A案のパソコンの画面"><img class="sp" src="thumbs/03-travel-a-sp.jpg" alt="旅（宿・飛行機） A案のスマホの画面"></span><h3>A　丸窓の宿</h3><p>丸窓の月から始まり、写真の形も月のように変わる。下に4ページ</p></a>
+<a href="03-travel/b/index.html"><span class="shots"><img class="pc" src="thumbs/03-travel-b-pc.jpg" alt="旅（宿・飛行機） B案のパソコンの画面"><img class="sp" src="thumbs/03-travel-b-sp.jpg" alt="旅（宿・飛行機） B案のスマホの画面"></span><h3>B　夜間飛行</h3><p>地球の丸みと夜明け。飛行機の窓の空が、時刻で変わる。下に4ページ</p></a>
+<a href="03-travel/c/index.html"><span class="shots"><img class="pc" src="thumbs/03-travel-c-pc.jpg" alt="旅（宿・飛行機） C案のパソコンの画面"><img class="sp" src="thumbs/03-travel-c-sp.jpg" alt="旅（宿・飛行機） C案のスマホの画面"></span><h3>C　玄関から宿まで</h3><p>5枚の写真で一晩をたどり、旅程と料金を組む。下に4ページ</p></a>
+<a href="03-travel/d/index.html"><span class="shots"><img class="pc" src="thumbs/03-travel-d-pc.jpg" alt="旅（宿・飛行機） D案のパソコンの画面"><img class="sp" src="thumbs/03-travel-d-sp.jpg" alt="旅（宿・飛行機） D案のスマホの画面"></span><h3>D　飛行機から宿まで</h3><p>動く案。扉から乗りこみ、食事をして、窓の外の月の前を飛ぶ。雲を降りて、海ぞいの道から宿へ着く。下に4ページ</p></a>
+</div></section>
+<section aria-labelledby="04-illumination"><div class="th"><h2 id="04-illumination">イルミネーション</h2><p>冬の夜、灯りがつくところを見せる</p></div><div class="row">
+<a href="04-illumination/a/index.html"><span class="shots"><img class="pc" src="thumbs/04-illumination-a-pc.jpg" alt="イルミネーション A案のパソコンの画面"><img class="sp" src="thumbs/04-illumination-a-sp.jpg" alt="イルミネーション A案のスマホの画面"></span><h3>A　光の中を歩く</h3><p>動く案。5万の光の粒でできた丘を、入口から頂上まで歩く。灯りを消したり、色を替えたりできる。下に4ページ</p></a>
+<a href="04-illumination/b/index.html"><span class="shots"><img class="pc" src="thumbs/04-illumination-b-pc.jpg" alt="イルミネーション B案のパソコンの画面"><img class="sp" src="thumbs/04-illumination-b-sp.jpg" alt="イルミネーション B案のスマホの画面"></span><h3>B　灯りが広がる写真</h3><p>暗い写真に、送るほど奥から灯りが広がる。歩いた分数を大きな数字で。下に4ページ</p></a>
+<a href="04-illumination/c/index.html"><span class="shots"><img class="pc" src="thumbs/04-illumination-c-pc.jpg" alt="イルミネーション C案のパソコンの画面"><img class="sp" src="thumbs/04-illumination-c-sp.jpg" alt="イルミネーション C案のスマホの画面"></span><h3>C　コンセントをさす</h3><p>雪の昼から始まり、コンセントをさすと夜になって全部つく。電球の線は、さわるとゆれる。下に4ページ</p></a>
+<a href="04-illumination/d/index.html"><span class="shots"><img class="pc" src="thumbs/04-illumination-d-pc.jpg" alt="イルミネーション D案のパソコンの画面"><img class="sp" src="thumbs/04-illumination-d-sp.jpg" alt="イルミネーション D案のスマホの画面"></span><h3>D　ふたりの夜</h3><p>動く案。二つの光が、ランプから並木、光の回廊、池、大きな木へ飛び、通った所から灯っていく。最後に思い出の一枚を作れる。下に4ページ</p></a>
+</div></section>
+</main>
+<footer>写真はどれも、生成したイメージです。写っている人・生き物・建物・乗り物は実在しません。地図は、こちらで描いた絵です。</footer>
+</body>
+</html>

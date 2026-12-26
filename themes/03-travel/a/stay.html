@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>行き方と予約｜宵渡 海ノ庭（見本・架空）｜A</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-stay">
+<header class="top"><p class="mihon" role="note">見本（架空の宿です）　名前・住所・電話・料金はすべて作り物です</p><div class="head" data-over-photo><a class="logo" href="index.html">宵渡<span>海ノ庭</span></a><nav class="gnav" aria-label="おもな案内"><a href="rooms.html">客室</a><a href="bath.html">湯</a><a href="dining.html">食事</a><a href="stay.html" aria-current=page>行き方と予約</a></nav></div></header>
+<main id="top">
+<section class="road"><img src="img/s4.jpg" alt="月あかりの海ぞいの道を、車が一台のぼっていく"><h1 data-over-photo>岬の先まで、<br>お迎えに。</h1></section>
+<section class="split"><div><h2>行き方</h2><dl class="rows"><div><dt>南灯空港</dt><dd>お迎えの車で、およそ40分<small>無料。便の名前をお知らせください</small></dd></div><div><dt>お車で</dt><dd>門の前に7台<small>最後の3km は、灯りのない道です</small></dd></div><div><dt>場所</dt><dd>南灯町 岬 7<small>架空の住所</small></dd></div><div><dt>お着き</dt><dd>15:00 から</dd></div><div><dt>お発ち</dt><dd>12:00 まで</dd></div><div><dt>電話</dt><dd><span class="nb">00-0000-0000</span><small>見本の番号、9:00〜20:00</small></dd></div></dl><h2 style="margin-top:80px">取りやめ</h2><p>7日前までは無料です。それより後は、お一人1泊分の半分をいただきます。</p></div>
+<form id="f" novalidate><fieldset><legend>お部屋</legend><div class="picks"><label><input type="radio" name="r" value="0" checked><span>汀</span></label><label><input type="radio" name="r" value="1"><span>沖</span></label><label><input type="radio" name="r" value="2"><span>離れ 月代</span></label></div></fieldset><label class="fld">お着きの日<em>必須</em><input type="date" name="date" required data-err="お着きの日を、きょうより後でえらんでください" aria-describedby="date-err"  ><small class="err" id="date-err" role="alert"></small></label><div class="two"><label class="fld">泊数<select name="n"><option value="1">1泊</option><option value="2" selected>2泊</option><option value="3">3泊</option></select></label><label class="fld">人数<select name="p"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option></select></label></div><label class="fld">お名前<em>必須</em><small>例：南 あかり</small><input type="text" name="name" required data-err="お名前を入れてください" aria-describedby="name-err"  autocomplete="name"><small class="err" id="name-err" role="alert"></small></label><label class="fld">メール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required data-err="メールの形を確かめてください" aria-describedby="mail-err"  autocomplete="email"><small class="err" id="mail-err" role="alert"></small></label><p class="sum" aria-live="polite">合計<b id="sum"></b><small>見本の料金。2食・税・サービス料こみ</small></p><button class="btn send">この内容で予約する</button><p class="done" role="status"></p></form></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="rooms.html">客室</a><a href="bath.html">湯</a><a href="dining.html">食事</a><a href="stay.html" aria-current=page>行き方と予約</a></nav><p class="foot-name">宵渡　海ノ庭</p><p>このページは Web 制作の見本です。実在の宿・会社とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script src="form.js"></script>
+<script>
+(() => {
+  const f = document.getElementById('f'), N = ['汀', '沖', '離れ 月代'], Y = [86000, 124000, 210000], q = new URLSearchParams(location.search).get('r'); if (/^[012]$/.test(q)) f.r.value = q;
+  const sum = () => yen(Y[f.r.value] * f.n.value * f.p.value), draw = () => { document.getElementById('sum').textContent = sum(); }; f.addEventListener('change', draw); draw();
+  sampleForm(f, () => `${jaDay(f.date.value)}から${f.n.value}泊・${f.p.value}名、${N[f.r.value]}で受けつけました。合計 ${sum()}。見本のため、予約はされていません。`);
+})();
+</script>
+</body>
+</html>

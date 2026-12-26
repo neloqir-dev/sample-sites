@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>汐灯水族館（見本・架空の水族館）｜D 千メートル降りていく案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mihon" role="note">見本（架空の水族館です）　名前・住所・電話・料金はすべて作り物です</p>
+<canvas id="sea" aria-hidden="true"></canvas>
+<header class="head"><a class="logo" href="#top">汐灯水族館</a><nav aria-label="ページ"><a href="meet.html">生き物</a><a href="night.html">夜の館</a><a href="visit.html">来館</a><a class="buy" href="ticket.html">入館券</a></nav></header>
+<div class="gauge" aria-hidden="true"><b id="m">0</b><span>m</span></div>
+
+<main id="top">
+  <section class="s0"><div class="t" data-over-photo><h1>息を止めて、<br>千メートル。</h1><p>下へ送ると、海を降りていきます。</p></div></section>
+  <section class="s1" id="d10"><div class="t" data-over-photo><h2>四千匹が、<br>ぶつからない。</h2><p>マイワシの群れに、先頭はいません。<span class="hint">指やマウスで近づくと、道をあけます。</span></p></div></section>
+  <section class="s2" id="d200"><div class="t" data-over-photo><h2>心臓のない<br>生き物の、<br>脈。</h2><p>ミズクラゲは、かさを縮めて体じゅうに栄養を送ります。円い部屋で、十二の水槽がゆっくり脈を打っています。</p></div></section>
+  <section class="s3" id="d1000"><div class="t" data-over-photo><h2>これは、<br>光っていない。</h2><p>クシクラゲの虹色は、細かい毛が明かりをはね返した色です。だから、この部屋の明かりは足もとの線だけにしました。</p></div></section>
+
+  <section class="sound" id="sound" aria-labelledby="sound-t">
+    <div class="dial">
+      <svg viewBox="0 0 320 320" aria-hidden="true"><g id="ticks"></g><circle cx="160" cy="160" r="104" class="cap"/><g id="hand"><line x1="160" y1="70" x2="160" y2="104"/></g></svg>
+      <output id="dep">10m</output>
+      <input type="range" id="knob" min="0" max="100" value="22" aria-label="聞く深さ">
+    </div>
+    <div class="ear">
+      <h2 id="sound-t">つまみを回して、<br>海の音をきく。</h2>
+      <p id="what" aria-live="polite"></p>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <button id="play" aria-pressed="false">きいてみる</button>
+      <small>音は、このページの中で作った物です。本物の海の録音ではありません。</small>
+    </div>
+  </section>
+
+  <section class="ticket" id="ticket" aria-labelledby="ticket-t">
+    <h2 id="ticket-t">浮かぶ前に、<br>券を。</h2>
+    <form id="f" novalidate>
+      <fieldset><legend>入る時間</legend><div class="picks"><label><input type="radio" name="k" value="d" checked><span>昼 9:30 から</span></label><label><input type="radio" name="k" value="n"><span>夜 18:00 から</span></label></div></fieldset>
+      <div class="three">
+        <label class="fld">大人<select name="a"></select></label><label class="fld">6〜15歳<select name="c"></select></label><label class="fld">3〜5歳<select name="b"></select></label>
+      </div>
+      <label class="fld">来る日<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"><small class="err" id="date-err" role="alert"></small></label>
+      <label class="fld">券を受けとるメール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required autocomplete="email" data-err="メールの形を確かめてください" aria-describedby="mail-err"><small class="err" id="mail-err" role="alert"></small></label>
+      <div class="pay"><p aria-live="polite"><b id="sum"></b><small>見本の料金・税込。2歳までは無料</small></p><button class="send">券を買う</button></div>
+      <p class="done" role="status"></p>
+    </form>
+    <dl>
+      <div><dt>開館</dt><dd><span class="nb">9:30–21:00</span><small>最後に入れるのは 20:00</small></dd></div>
+      <div><dt>休み</dt><dd>2月の第2水曜だけ</dd></div>
+      <div><dt>場所</dt><dd>港灯市 灯台岬 1-1<small>架空の住所。港灯駅から歩いて8分</small></dd></div>
+      <div><dt>車</dt><dd>120台</dd></div>
+      <div><dt>電話</dt><dd><span class="nb">00-0000-0000</span><small>見本の番号</small></dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="foot"><p>汐灯水族館</p><p>このページは Web 制作の見本です。実在の水族館・団体とは関係ありません。群れやクラゲは、写真ではなく、プログラムで動かした絵です。動かせない端末では、イメージ（生成した画像・見本）の写真を1枚出します。</p></footer>
+<script src="form.js"></script>
+<script src="sea.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

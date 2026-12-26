@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>入館券｜汐灯水族館（見本・架空）｜B</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-ticket">
+<header class="top"><p class="mihon" role="note">見本（架空の水族館です）　名前・住所・電話・料金・人の名前はすべて作り物です</p><div class="head" data-over-photo><a class="logo" href="index.html">汐灯水族館</a><nav class="gnav" aria-label="おもな案内"><a href="sea.html">会える海</a><a href="night.html">夜の館</a><a href="visit.html">ご来館</a><a href="ticket.html" aria-current=page>入館券</a></nav></div></header>
+<main id="top">
+<section class="buy" aria-labelledby="t"><div class="buy-t" data-over-photo><h1 id="t">入館券</h1><p>日と時間をえらぶと、合計が出ます。2歳以下のお子さまは無料です。</p></div>
+<form id="f" novalidate><fieldset class="kinds"><legend>券の種類</legend><label><input type="radio" name="k" value="day" checked><span><b>昼の券</b>9:30 から閉館まで</span></label><label><input type="radio" name="k" value="night"><span><b>夜の券</b>18:00 から閉館まで</span></label></fieldset><label class="fld">来館する日<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"  ><small class="err" id="date-err" role="alert"></small></label><label class="fld">入館する時間<select name="time"><option value="10:00" selected>10:00 から</option><option value="13:00">13:00 から</option><option value="16:00">16:00 から</option></select></label><div class="three"><label class="fld">大人<select name="a"><option value="0">0名</option><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名</option><option value="6">6名</option></select></label><label class="fld">6〜15歳<select name="c"><option value="0" selected>0名</option><option value="1">1名</option><option value="2">2名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名</option><option value="6">6名</option></select></label><label class="fld">3〜5歳<select name="b"><option value="0" selected>0名</option><option value="1">1名</option><option value="2">2名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名</option><option value="6">6名</option></select></label></div><label class="fld">券を受けとるメール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required data-err="メールアドレスを、name@example.com の形で入れてください" aria-describedby="mail-err"  autocomplete="email"><small class="err" id="mail-err" role="alert"></small></label><p class="sum">合計 <b id="sum" aria-live="polite">5,600円</b><small>見本の料金・税込</small></p><button class="send">この内容で買う</button><p class="done" id="done" role="status"></p></form></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="sea.html">会える海</a><a href="night.html">夜の館</a><a href="visit.html">ご来館</a><a href="ticket.html" aria-current=page>入館券</a></nav><p class="foot-name">汐灯水族館</p><p>このページは Web 制作の見本です。実在の水族館・団体・人物とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script src="form.js"></script>
+<script>
+(() => {
+  const f = document.getElementById('f'), P = { day: [2800, 1400, 700], night: [2200, 1100, 500] }, T = { day: ['10:00', '13:00', '16:00'], night: ['18:00', '19:00', '20:00'] };
+  const total = () => { const p = P[f.k.value]; return f.a.value * p[0] + f.c.value * p[1] + f.b.value * p[2]; }, draw = () => { document.getElementById('sum').textContent = yen(total()); };
+  const times = () => { f.time.innerHTML = T[f.k.value].map(t => `<option value="${t}">${t} から</option>`).join(''); };
+  if (new URLSearchParams(location.search).get('k') === 'night') { f.k.value = 'night'; times(); } draw();
+  f.addEventListener('change', e => { if (e.target.name === 'k') times(); draw(); });
+  sampleForm(f, () => { if (!total()) { document.getElementById('done').textContent = '人数を1名以上にしてください'; return ''; }
+    return `${jaDay(f.date.value)} ${f.time.value} から、${f.k.value === 'day' ? '昼' : '夜'}の券を ${yen(total())} で受けつけました。本番では、このあとメールで券が届きます。見本のため、送信も支払いもされていません。`; });
+})();
+</script>
+</body>
+</html>

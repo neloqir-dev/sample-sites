@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>客室｜宵渡 夜間飛行（見本・架空）｜B</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-cabin">
+<p class="mihon" role="note">見本（架空の航空会社です）　名前・便・空港・料金はすべて作り物です</p><header class="head" data-over-photo><a class="logo" href="index.html">宵渡<span>夜間飛行</span></a><nav class="gnav" aria-label="おもな案内"><a href="cabin.html" aria-current=page>客室</a><a href="night.html">夜</a><a href="ground.html">空港</a><a href="book.html">予約</a></nav><a class="btn" href="book.html">席をえらぶ</a></header>
+<main id="top">
+<section class="open"><h1>一席に、<br>窓と扉をひとつずつ。</h1></section><div class="stage"><img src="img/suites.jpg" alt="丸い天井に灯りがそう、暗い客室。通路の両がわに、壁で囲まれた席" class=on><img src="img/meal.jpg" alt="月の見える窓辺で、温かいそうめんの椀と湯のみ"><img src="img/cabin.jpg" alt="灯りを落とした個室。まっすぐな寝台に白いふとん"></div><form id="pick" class="turn"><fieldset><legend>席の使い方</legend><div class="picks"><label><input type="radio" name="k" value="0" checked><span>座る</span></label><label><input type="radio" name="k" value="1"><span>食べる</span></label><label><input type="radio" name="k" value="2"><span>眠る</span></label></div></fieldset><div class="says" aria-live="polite"><div><h2>窓に、体を向けて</h2><p>席は窓のほうへ少しだけ回してあります。肩まで壁があるので、立っている人とも目が合いません。</p></div><div hidden><h2>椀がのる、広い卓</h2><p>卓は 60cm の深さ。食べ終わったら、声をかけなくても片づきます。</p></div><div hidden><h2>200cm の、まっすぐな寝台</h2><p>幅は 75cm。背もたれがたおれるのではなく、寝台が別に出てきます。だから、つぎ目がありません。</p></div></div></form><section class="kit" style="margin-top:clamp(80px,10vw,160px)"><img src="img/sleep.jpg" alt="棚の上に、たたんだ紺の寝間着、ひざかけ、ふた付きの小さな容器。下に室内ばき" loading="lazy"><div><h2>棚に、置いてある物</h2><p style="margin-top:14px">乗ったら、まず着がえてください。脱いだ上着は、朝までにしわをのばしておきます。</p><dl class="rows"><div><dt>寝間着</dt><dd>綿の上下。S から LL まで</dd></div><div><dt>足もと</dt><dd>羊毛の室内ばき</dd></div><div><dt>耳せん</dt><dd>二つの固さ</dd></div></dl></div></section><section class="pad split"><h2>席の寸法</h2><dl class="rows"><div><dt>寝台</dt><dd>長さ 200cm、幅 75cm</dd></div><div><dt>壁の高さ</dt><dd>130cm</dd></div><div><dt>窓</dt><dd>席ごとに二つ</dd></div><div><dt>電源</dt><dd>100V と、USB-C が二口</dd></div></dl></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="cabin.html" aria-current=page>客室</a><a href="night.html">夜</a><a href="ground.html">空港</a><a href="book.html">予約</a></nav><p class="foot-name">宵渡　夜間飛行</p><p>このページは Web 制作の見本です。実在の航空会社・空港とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script>
+(() => {
+  const f = document.getElementById('pick'), im = [...document.querySelectorAll('.stage img')], tx = [...document.querySelectorAll('.says > *')];
+  const go = () => { const i = +f.k.value; im.forEach((x, k) => x.classList.toggle('on', k === i)); tx.forEach((x, k) => { x.hidden = k !== i; }); }; f.addEventListener('change', go); go();
+})();
+</script>
+</body>
+</html>

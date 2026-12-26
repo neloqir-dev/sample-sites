@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>入園｜くもまど幼稚園（見本・架空）｜B</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-join">
+<header class="top"><p class="mihon" role="note">見本（架空の幼稚園です）　子どもの言葉・名前・住所・電話・費用・日程はすべて作り物です</p><div class="head"><a class="logo" href="index.html">くもまど幼稚園</a><nav class="gnav" aria-label="おもな案内"><a href="day.html">一日</a><a href="words.html">ことば</a><a href="join.html" aria-current=page>入園</a><a href="visit.html">見学</a></nav><a class="btn" href="visit.html">見学を申しこむ</a></div></header>
+<main id="top">
+<section class="hi"><h1>入園までの、<br>五つのこと。</h1><p>2027年度の入園のご案内です。見学がまだの方も、お申しこみいただけます。</p></section><ol class="road"><li><h2>見に来る</h2><p><span class="when">2月13日（土）まで</span><br>見学会は3回。お子さんは園庭で遊べます。</p></li><li><h2>願書を出す</h2><p><span class="when"><span class="nb">2月1日（月）</span>〜<span class="nb">20日（土）</span></span><br>園の受付か、郵便で。早い順ではありません。</p></li><li><h2>会って話す</h2><p><span class="when">2月27日（土）</span><br>親子で30分。テストはしません。好きな遊びを教えてください。</p></li><li><h2>説明会</h2><p><span class="when">3月13日（土）</span><br>制服の大きさを合わせて、持ち物をお渡しします。</p></li><li><h2>入園式</h2><p><span class="when">4月9日（金）</span><br>はじめの2週間は、午前だけ。その子の速さで慣れていきます。</p></li></ol><section class="cost pad split"><div><h2>毎月のお金</h2><p>使う物をえらぶと、ひと月の合計が出ます。</p><form id="f"><fieldset><legend>通園バス</legend><div class="picks"><label><input type="radio" name="bus" value="0" checked><span>使わない</span></label><label><input type="radio" name="bus" value="3000"><span>使う</span></label></div></fieldset><fieldset><legend>預かり保育（1時間 200円）</legend><div class="picks"><label><input type="radio" name="late" value="0" checked><span>使わない</span></label><label><input type="radio" name="late" value="10"><span>月10時間</span></label><label><input type="radio" name="late" value="20"><span>月20時間</span></label><label><input type="radio" name="late" value="40"><span>月40時間</span></label></div></fieldset></form></div><div aria-live="polite"><p>ひと月に</p><p class="total" id="sum">5,500円</p><dl class="rows"><div><dt>保育料</dt><dd>0円<small>国の無償化の対象、という設定です</small></dd></div><div><dt>給食費</dt><dd>5,500円</dd></div><div><dt>入園の時だけ</dt><dd><span class="nb">入園料 30,000円</span><br><span class="nb">制服 24,000円</span></dd></div><div><dt></dt><dd>どれも見本の金額・税込です</dd></div></dl></div></section><section class="pad split"><h2>よく聞かれること</h2><div><details><summary>おむつが、まだ取れていません</summary><p>そのまま入園できます。取れる時期は、一人ずつちがいます。</p></details><details><summary>仕事をしていても通えますか</summary><p>預かり保育が、朝 7:30 から夕方 18:30 まであります。夏休みも開いています。</p></details><details><summary>年の途中でも入れますか</summary><p>空きがあれば、毎月1日から入れます。お電話でお聞きください。</p></details><details><summary>発達のことで相談したい</summary><p>願書の前に、園長と看護師がお話をうかがいます。見学の申しこみに、一言そえてください。</p></details></div></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="day.html">一日</a><a href="words.html">ことば</a><a href="join.html" aria-current=page>入園</a><a href="visit.html">見学</a></nav><p class="logo">くもまど幼稚園</p><p>このページは Web 制作の見本です。実在の園・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）で、写っている子どもと先生は実在しません。言葉も作り物です。</p></footer>
+<script src="form.js"></script>
+<script>
+(() => {
+  const f = document.getElementById('f'); f.addEventListener('change', () => { document.getElementById('sum').textContent = yen(5500 + +f.bus.value + f.late.value * 200); });
+})();
+</script>
+</body>
+</html>

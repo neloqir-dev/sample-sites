@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>予約｜宵渡 夜間飛行（見本・架空）｜B</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-book">
+<p class="mihon" role="note">見本（架空の航空会社です）　名前・便・空港・料金はすべて作り物です</p><header class="head" data-over-photo><a class="logo" href="index.html">宵渡<span>夜間飛行</span></a><nav class="gnav" aria-label="おもな案内"><a href="cabin.html">客室</a><a href="night.html">夜</a><a href="ground.html">空港</a><a href="book.html" aria-current=page>予約</a></nav><a class="btn" href="book.html">席をえらぶ</a></header>
+<main id="top">
+<h1>席をえらぶ</h1><div class="split"><form id="f" novalidate><fieldset><legend>席<em>必須</em></legend><div class="seats"><label><input type="radio" name="s" value="1K" data-err=空いている席を、ひとつえらんでください><span>1K</span></label><label><input type="radio" name="s" value="2K"><span>2K</span></label><label><input type="radio" name="s" value="3K" disabled><span>3K<small>予約済</small></span></label><label><input type="radio" name="s" value="4K"><span>4K</span></label><label><input type="radio" name="s" value="1A"><span>1A</span></label><label><input type="radio" name="s" value="2A" disabled><span>2A<small>予約済</small></span></label><label><input type="radio" name="s" value="3A"><span>3A</span></label><label><input type="radio" name="s" value="4A"><span>4A</span></label></div><small class="err" id="s-err" role="alert"></small></fieldset><label class="fld">出発の日<em>必須</em><input type="date" name="date" required data-err="出発の日を、きょうより後でえらんでください" aria-describedby="date-err"  ><small class="err" id="date-err" role="alert"></small></label><label class="fld">お名前<em>必須</em><small>例：MINAMI AKARI</small><input type="text" name="name" required data-err="お名前を、旅券と同じローマ字で入れてください" aria-describedby="name-err"  autocomplete="name"><small class="err" id="name-err" role="alert"></small></label><label class="fld">メール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required data-err="メールの形を確かめてください" aria-describedby="mail-err"  autocomplete="email"><small class="err" id="mail-err" role="alert"></small></label><label class="fld">夜食<select name="meal"><option value="そうめん" selected>温かいそうめん</option><option value="おかゆ">おかゆ</option><option value="なし">いらない</option></select></label><button class="btn send">この席を予約する</button><p class="done" role="status"></p></form><aside class="slip" aria-label="えらんだ内容"><div class="go"><p><b>23:40</b>東都</p><p><b>6:15</b>北灯</p></div><p class="seatno" id="no" aria-live="polite">--</p><p id="side">席をえらぶと、ここに出ます</p><p class="sum">248,000円</p><small>片道、見本の料金・税込。変更は24時間前まで無料</small></aside></div>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="cabin.html">客室</a><a href="night.html">夜</a><a href="ground.html">空港</a><a href="book.html" aria-current=page>予約</a></nav><p class="foot-name">宵渡　夜間飛行</p><p>このページは Web 制作の見本です。実在の航空会社・空港とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script src="form.js"></script>
+<script>
+(() => {
+  const f = document.getElementById('f'), q = new URLSearchParams(location.search).get('s'), draw = () => { const s = f.s.value; if (!s) return; document.getElementById('no').textContent = s; document.getElementById('side').textContent = s.endsWith('A') ? '左の窓。離陸のあと、街の灯りが見えます' : '右の窓。朝日が見えます'; };
+  if (/^[1-4][AK]$/.test(q) && !f.querySelector(`[value="${q}"]`).disabled) f.s.value = q; f.addEventListener('change', draw); draw();
+  sampleForm(f, () => `${jaDay(f.date.value)} 23:40 発、${f.s.value} の席で受けつけました。本番では、このあとお支払いに進みます。見本のため、予約も支払いもされていません。`);
+})();
+</script>
+</body>
+</html>

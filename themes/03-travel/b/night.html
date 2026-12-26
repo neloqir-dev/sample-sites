@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>夜｜宵渡 夜間飛行（見本・架空）｜B</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-night">
+<p class="mihon" role="note">見本（架空の航空会社です）　名前・便・空港・料金はすべて作り物です</p><header class="head" data-over-photo><a class="logo" href="index.html">宵渡<span>夜間飛行</span></a><nav class="gnav" aria-label="おもな案内"><a href="cabin.html">客室</a><a href="night.html" aria-current=page>夜</a><a href="ground.html">空港</a><a href="book.html">予約</a></nav><a class="btn" href="book.html">席をえらぶ</a></header>
+<main id="top">
+<section class="air" id="air"><div class="dawnsky" style="position:absolute"></div><canvas aria-hidden="true"></canvas><div class="curve" style="position:absolute;z-index:0"></div>
+<div data-over-photo><h1>六時間三十五分を、進めてみる。</h1><div class="tele"><output id="hm" for="t">23:40</output><p><b id="alt">0</b>m の高さ<br><b id="left"></b>で北灯</p></div><input type="range" id="t" min="0" max="395" step="5" value="100" aria-label="時刻"><div class="what" id="what" aria-live="polite"><h2></h2><p></p></div></div></section>
+<section class="pad split soup"><img src="img/meal.jpg" alt="月の見える窓辺で、温かいそうめんの椀と湯のみ" loading="lazy"><div><h2>夜食と、朝の一杯</h2><p>眠る前なので、軽い物だけです。乗る前に、ラウンジで食べておくこともできます。</p><dl class="rows"><div><dt>0:20</dt><dd>温かいそうめん<small>または、おかゆ</small></dd></div><div><dt>いつでも</dt><dd>麦茶、しょうが湯、果物</dd></div><div><dt>5:20</dt><dd>味噌の椀と、小さなおにぎり<small>または、パンと卵</small></dd></div></dl></div></section><section class="pad split" style="padding-top:0"><h2>静けさの決まり</h2><div><p>1:00 から 5:10 のあいだは、機内の放送をしません。ゆれる時も、灯りでお知らせします。呼びたい時は、枕もとのひもを引いてください。</p></div></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="cabin.html">客室</a><a href="night.html" aria-current=page>夜</a><a href="ground.html">空港</a><a href="book.html">予約</a></nav><p class="foot-name">宵渡　夜間飛行</p><p>このページは Web 制作の見本です。実在の航空会社・空港とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script>
+(() => {
+  // 23:40 からの分、見出し、説明
+  const P = [[0, '離陸', '街が小さくなるころ、客室の灯りを落とします。'], [40, '夜食', '温かい椀をひとつ。いらない方には、声をかけません。'], [80, '眠り', '扉を閉めれば、ひとりの部屋です。放送はしません。'], [330, '目ざめ', '窓の外の色に合わせて、10分かけて明るくします。'], [340, '朝の一杯', '味噌の椀か、濃いめのお茶を。'], [370, '降りはじめ', '雲をぬけると、左に北灯の海が見えます。'], [395, '北灯', 'おはようございます。荷物は、先にお宿へ向かいました。']];
+  const t = document.getElementById('t'), air = document.getElementById('air'), $ = i => document.getElementById(i), w = $('what'), c = air.querySelector('canvas'), x = c.getContext('2d'); let last;
+  const pad = n => String(n).padStart(2, '0'), draw = () => { const m = +t.value, a = (1420 + m) % 1440, h = Math.min(1, m / 30, (395 - m) / 30), p = P.filter(q => q[0] <= m).pop(), s = Math.floor(a / 60) + ':' + pad(a % 60), l = 395 - m;
+    $('hm').textContent = s; $('alt').textContent = (Math.round(h * 118) * 100).toLocaleString('ja-JP'); $('left').textContent = l ? `あと${Math.floor(l / 60) ? Math.floor(l / 60) + '時間' : ''}${l % 60 ? l % 60 + '分' : ''}` : 'いま'; air.style.setProperty('--t', m / 395); air.style.setProperty('--h', h); t.setAttribute('aria-valuetext', s + ' ' + p[1]); if (p !== last) { last = p; w.children[0].textContent = p[1]; w.children[1].textContent = p[2]; } };
+  const stars = () => { const W = c.width = air.clientWidth, H = c.height = air.clientHeight; let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < W * H / 2600; i++) { x.globalAlpha = .25 + r() * .75; x.fillStyle = r() > .8 ? '#ffe2bd' : '#dfe6ff'; x.beginPath(); x.arc(r() * W, r() * H, .4 + r() * r() * 1.4, 0, 7); x.fill(); } };
+  t.addEventListener('input', draw); addEventListener('resize', stars); stars(); draw();
+})();
+</script>
+</body>
+</html>

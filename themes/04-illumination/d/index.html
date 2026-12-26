@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>百灯の丘（見本・架空のイルミネーション）｜D ふたりの夜</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mihon" role="note">見本（架空の催しです）　名前・住所・電話・料金・日程はすべて作り物です</p>
+<header class="head"><a class="logo" href="#top">百灯の丘</a><nav class="menu" aria-label="ページ"><a href="walk.html">場所</a><a href="keep.html">思い出</a><a href="visit.html">行き方</a><a href="ticket.html">入場券</a></nav></header>
+<main id="top">
+  <section class="film" id="film" aria-label="ふたりの一晩。ランプの灯りが並木、光の回廊、鏡の池、大きな木へ広がり、丘の上から全体を見る">
+    <div class="stage" id="stage">
+      <img id="still" src="img/s0-s.jpg" alt="ふたりの手で持った小さなランプ">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <ol class="says">
+<li class="c0 on"><p class="t"><b>16:52</b></p><h1>ふたりで、<br>最初の灯りを。</h1><p class="d"><span id="tonight">毎晩 17:00 に点灯します</span></p></li>
+<li class="c1"><p class="t"><b>17:00</b>欅の並木</p><h2>手をつなぐ理由が、<br>寒さでよかった。</h2><p class="d">入口から 60m。まだ、ほかの人の足あとがない時間。</p></li>
+<li class="c2"><p class="t"><b>17:12</b>光の回廊</p><h2>言いそびれたことは、<br>光の中で。</h2><p class="d">44m。ゆっくり歩くと、ちょうど一曲ぶん。</p></li>
+<li class="c3"><p class="t"><b>17:25</b>鏡の池</p><h2>黙っていても、<br>いい時間だった。</h2><p class="d">ベンチで毛布を借りられます。無料です。</p></li>
+<li class="c4"><p class="t"><b>17:45</b>丘の一本</p><h2>来年も、と<br>ふたりとも思った。</h2><p class="d">高さ 26m。見上げているうちに、雪になる夜もあります。</p></li>
+<li class="c5"><p class="t"><b>18:10</b>丘の上</p><h2>帰り道まで、<br>あの日のまま。</h2><div class="d"><a class="btn" href="#go">来る夜をえらぶ</a></div></li>
+      </ol>
+      <ol class="strip" id="strip" aria-label="場面をえらぶ"><li><button type="button" aria-label="ランプへ"><img src="img/t0.jpg" alt=""></button></li><li><button type="button" aria-label="欅の並木へ"><img src="img/t1.jpg" alt=""></button></li><li><button type="button" aria-label="光の回廊へ"><img src="img/t2.jpg" alt=""></button></li><li><button type="button" aria-label="鏡の池へ"><img src="img/t3.jpg" alt=""></button></li><li><button type="button" aria-label="丘の一本へ"><img src="img/t4.jpg" alt=""></button></li><li><button type="button" aria-label="丘の上へ"><img src="img/t5.jpg" alt=""></button></li></ol>
+    </div>
+  </section>
+
+  <section class="plan" aria-labelledby="p-t">
+    <h2 id="p-t">どんな夜にしますか。</h2>
+    <fieldset class="kind"><legend>夜の種類</legend><label><input type="radio" name="kind" value="0" checked><span>はじめてのふたり</span></label><label><input type="radio" name="kind" value="1"><span>記念日</span></label><label><input type="radio" name="kind" value="2"><span>ひさしぶりに</span></label></fieldset>
+    <div class="walk"><figure><img id="p-img" src="img/s1.jpg" srcset="img/s1-s.jpg 1920w, img/s1.jpg 3000w" sizes="(max-width: 760px) 160vw, 90vw" alt="灯りの並木を手をつないで歩くふたりの後ろ姿" loading="lazy"></figure><div class="note" aria-live="polite"><p class="lead" id="p-lead"></p><ol id="p-list"></ol></div></div>
+  </section>
+
+  <section class="keep" aria-labelledby="k-h">
+    <div class="print"><canvas id="card" width="1500" height="1800" role="img" aria-label="えらんだ写真と言葉を入れた、思い出の一枚"></canvas></div>
+    <form id="k" class="make"><h2 id="k-h">この夜を、<br>一枚に。</h2>
+      <fieldset class="pics"><legend>写真</legend><label><input type="radio" name="pic" value="1"><img src="img/t1.jpg" alt="欅の並木"></label><label><input type="radio" name="pic" value="2"><img src="img/t2.jpg" alt="光の回廊"></label><label><input type="radio" name="pic" value="3" checked><img src="img/t3.jpg" alt="鏡の池"></label><label><input type="radio" name="pic" value="4"><img src="img/t4.jpg" alt="丘の一本"></label><label><input type="radio" name="pic" value="6"><img src="img/t6.jpg" alt="夜店のカップ"></label><label><input type="radio" name="pic" value="5"><img src="img/t5.jpg" alt="丘の上"></label></fieldset>
+      <label class="fld">ひとこと<small>16文字まで</small><input name="word" maxlength="16" value="また、ここで。" autocomplete="off"></label>
+      <label class="fld">日にち<input type="date" name="day" value="2026-12-26" min="2026-11-20" max="2027-02-28"></label>
+      <button type="button" class="btn" id="save">画像で保存する</button><p class="msg" role="status" id="k-msg"></p>
+      <p class="fine">この端末の中だけで作ります。どこにも送りません。写真は生成した見本の画像です。</p></form>
+  </section>
+
+  <section class="go" id="go" aria-labelledby="go-t">
+    <div class="lead2"><h2 id="go-t">来る夜を、<br>えらぶ。</h2><p><span class="nb">2026年11月20日（金）から</span><span class="nb">2027年2月28日（日）まで。</span><span class="nb">水曜と1月1日は休みです。</span></p><img src="img/s6.jpg" srcset="img/s6-s.jpg 1920w, img/s6.jpg 3000w" sizes="(max-width: 760px) 160vw, 90vw" alt="湯気の立つ二つのカップを合わせる手" loading="lazy"></div>
+    <form id="f" novalidate>
+      <label class="fld">日にち<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"><small class="err" id="date-err" role="alert"></small></label>
+      <fieldset class="slots"><legend>入る時刻</legend><label><input type="radio" name="slot" value="17:00" checked><span>17:00</span></label><label><input type="radio" name="slot" value="18:00"><span>18:00</span></label><label><input type="radio" name="slot" value="19:00"><span>19:00</span></label><label><input type="radio" name="slot" value="20:00"><span>20:00</span></label><label><input type="radio" name="slot" value="21:00"><span>21:00</span></label></fieldset>
+      <div class="two"><label class="fld">おとな<small>1,800円</small><select name="adult"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><label class="fld">小・中学生<small>900円</small><select name="child"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+      <label class="fld">メール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required autocomplete="email" data-err="メールの形を確かめてください" aria-describedby="mail-err"><small class="err" id="mail-err" role="alert"></small></label>
+      <p class="sum" aria-live="polite"><b id="sum"></b><small>小学校へ入る前のお子さんは無料。<span class="nb">見本の料金・税込</span></small></p>
+      <button class="btn send">この夜にする</button><p class="done" role="status"></p>
+    </form>
+  </section>
+
+  <section class="know" aria-labelledby="kn-t"><h2 id="kn-t">待ち合わせの前に</h2>
+    <dl>
+      <div><dt>待ち合わせ</dt><dd>灯見駅の東口から、無料のバスで 10分。16:30 から 20分ごとに出ます。最後の帰りは 22:20 です。</dd></div>
+      <div><dt>雨と雪の夜</dt><dd>そのまま灯します。かさは入口で借りられます。風が強い日だけ休み、15:00 までにこのページで知らせます。</dd></div>
+      <div><dt>予定が変わったら</dt><dd>前の日の 23:59 まで、日にちを何度でも変えられます。</dd></div>
+      <div><dt>寒さ</dt><dd>道は全部で 1.2km。毛布は鏡の池で、ひざかけは夜店で借りられます。</dd></div>
+      <div><dt>支払い</dt><dd>券も夜店も、現金とカードの両方が使えます。</dd></div>
+      <div><dt>場所・電話</dt><dd>灯見市 百灯 1-1（架空の住所）<br><span class="nb">00-0000-0000</span>（見本の番号、13:00〜21:00）</dd></div>
+    </dl></section>
+</main>
+<footer class="foot"><p>百灯の丘</p><p>このページは Web 制作の見本です。実在の催し・施設とは関係ありません。写真はどれもイメージ（生成した画像・見本）で、写っている人は実在しません。</p></footer>
+<script src="form.js"></script>
+<script src="ticket.js"></script>
+<script src="film.js"></script>
+<script src="keep.js"></script>
+</body>
+</html>

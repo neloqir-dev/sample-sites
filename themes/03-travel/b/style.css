@@ -1,0 +1,57 @@
+/* 宵渡 夜間飛行 B：地球の丸みと、飛行機の窓。読み進むと、窓の外の夜が明けていく。色は空の色だけ。 */
+:root { color-scheme: dark; --bg: #000; --ink: #f3f3f0; --mute: #b1b2ba; --dawn: #ffcf98; --line: rgba(243, 243, 240, .2); --pad: clamp(20px, 6.5vw, 120px);
+  --thin: "Helvetica Neue", "Segoe UI Light", "Segoe UI", Roboto, "Hiragino Sans", sans-serif; --sans: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 300 17px/2 var(--sans); letter-spacing: .05em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+a { color: inherit; } h1, h2, p, figure { margin: 0; } h1, h2 { font-weight: 200; letter-spacing: .1em; text-wrap: balance; word-break: keep-all; } p, dd { text-wrap: pretty; } .nb, time { white-space: nowrap; }
+.mihon { background: #15161c; color: #e6e6ea; font-size: 13px; line-height: 1.6; letter-spacing: 0; text-align: center; padding: 6px 12px; }
+.head { position: absolute; z-index: 4; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px var(--pad); }
+.logo { font-size: 25px; letter-spacing: .26em; text-decoration: none; white-space: nowrap; min-height: 48px; display: inline-flex; align-items: center; } .logo span { font-size: 14px; letter-spacing: .12em; margin-left: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 30px; border: 0; border-radius: 99px; background: var(--ink); color: #0a0b12; font: 600 15px/1.5 var(--sans); letter-spacing: .04em; text-decoration: none; white-space: nowrap; cursor: pointer; } .btn:hover { background: var(--dawn); } .btn:disabled { background: #50525d; color: #fff; cursor: default; }
+
+/* 地球の丸み：左は夜、右から夜が明ける */
+.hero { position: relative; height: clamp(640px, calc(100svh - 33px), 1100px); overflow: hidden; background: radial-gradient(90% 60% at 82% 74%, #2c2450, transparent), radial-gradient(80% 70% at 20% 80%, #0a1333, transparent), #02030a; }
+.earth { position: absolute; left: 50%; top: 64%; width: 300vw; height: 300vw; margin-left: -150vw; border-radius: 50%; }
+.earth i { position: absolute; z-index: 1; inset: 0; border-radius: 50%; background: linear-gradient(#05060f, #000 9%); }
+.earth::before, .earth::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: linear-gradient(90deg, #1a2a66 34%, #4a4a92 46%, #d57f6c 55%, #ffb469 60%, #ffe3b4 63%, #ff9d63 67%); } .earth::before { inset: -30px; filter: blur(38px); opacity: .85; } .earth::after { inset: -3px; }
+.hero-text { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); top: clamp(120px, 21svh, 240px); } .hero h1 { font-size: clamp(32px, min(5.8vw, 10svh), 98px); line-height: 1.5; } .hero-text p { margin-top: 18px; font-weight: 400; }
+.route { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(24px, 4.4svh, 52px); display: flex; justify-content: space-between; align-items: end; } .route b { display: block; font: 100 clamp(52px, 8.6vw, 150px)/1.1 var(--thin); letter-spacing: -.04em; } .route span, .dur { font-weight: 400; font-size: 16px; } .route p:last-child { text-align: right; } .dur { color: var(--mute); }
+
+/* 夜の窓 */
+.night { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 110px); padding: 0 var(--pad); }
+.window { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; place-items: center; } .window img { grid-area: 1 / 1; height: min(88svh, 52vw); width: auto; max-width: 100%; object-fit: contain; opacity: 0; transition: opacity 1.1s; -webkit-mask-image: radial-gradient(closest-side, #000 88%, transparent); mask-image: radial-gradient(closest-side, #000 88%, transparent); } .window img.on { opacity: 1; } .dim { filter: brightness(1.9); }
+.steps { padding: 12svh 0; } .steps article { min-height: 78svh; display: flex; align-items: center; } .steps article > img { display: none; }
+.steps time { display: block; font: 100 clamp(64px, 9vw, 168px)/1.1 var(--thin); letter-spacing: -.04em; } .steps h2 { margin-top: 18px; font-size: clamp(26px, 2.6vw, 40px); } .steps p { margin-top: 8px; max-width: 22em; font-weight: 400; }
+.steps time, .steps h2 { transition: color .8s; } .steps .now time { color: var(--dawn); }
+
+.suites { padding: clamp(40px, 6vw, 100px) clamp(0px, 2.6vw, 48px) 0; } .suites img { display: block; width: 100%; height: clamp(300px, 52vw, 900px); object-fit: cover; object-position: 50% 58%; border-radius: clamp(56px, 13vw, 230px); } figcaption { padding: 24px var(--pad) 0; text-align: center; font-weight: 400; text-wrap: balance; }
+
+.seat { padding: clamp(110px, 13vw, 210px) var(--pad) clamp(90px, 11vw, 170px); } .seat-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 40px; } .seat h2 { font-size: clamp(32px, 4.6vw, 76px); line-height: 1.5; } .price b { font-weight: 200; font-size: clamp(30px, 3vw, 46px); margin: 0 12px 0 6px; white-space: nowrap; } .price small { font-size: 14px; color: var(--mute); white-space: nowrap; }
+fieldset { border: 0; margin: 24px 0 0; padding: 0; min-width: 0; } legend { padding: 0 0 18px; color: var(--mute); font-weight: 400; font-size: 16px; }
+/* 機体：先が丸く、席も丸い */
+.cabin { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto clamp(26px, 4vw, 64px) auto; gap: 0 clamp(6px, 1.4vw, 24px); padding: clamp(16px, 2.6vw, 44px) clamp(18px, 4vw, 72px) clamp(16px, 2.6vw, 44px) clamp(56px, 15vw, 260px); border-radius: clamp(120px, 26vw, 460px) clamp(48px, 8vw, 130px) clamp(48px, 8vw, 130px) clamp(120px, 26vw, 460px) / 50% clamp(48px, 8vw, 130px) clamp(48px, 8vw, 130px) 50%; background: linear-gradient(90deg, #1d2140, #14151f 60%, #2b2028); }
+.cabin label { position: relative; cursor: pointer; } .cA { grid-row: 3; } .cK { grid-row: 1; } .cabin input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cabin span { display: flex; flex-direction: column; align-items: center; justify-content: center; height: clamp(76px, 9vw, 150px); border-radius: clamp(20px, 2.6vw, 44px); border: 1px solid #9a9cb0; background: #0a0b12; font: 200 clamp(20px, 2.2vw, 34px)/1.3 var(--thin); letter-spacing: 0; } .cabin small { font: 400 12px var(--sans); white-space: nowrap; }
+.cabin label:hover span { border-color: var(--dawn); } .cabin input:checked + span { background: var(--dawn); border-color: var(--dawn); color: #1c1103; } .cabin input:checked + span::after { content: "✓"; font-size: 16px; } .cabin input:disabled + span { background: none; border-color: transparent; color: #c0c1cc; } .cabin input:disabled { cursor: default; } .cabin input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+#msg { margin: 24px 0 18px; font-weight: 400; } .go { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 20px; } .go label { font-size: 15px; font-weight: 400; flex: 0 1 280px; } .go input { display: block; width: 100%; min-height: 60px; margin-top: 4px; padding: 0 26px; border: 1px solid #9a9cb0; border-radius: 30px; background: #0a0b12; color: var(--ink); font: 300 18px/1.5 var(--sans); } .go .btn { min-height: 60px; padding: 0 44px; font-size: 17px; background: var(--dawn); } .go .btn:hover { background: #ffe4c4; } .go .btn:disabled { background: #50525d; }
+.err { color: #ffb8a8; margin-top: 10px; font-weight: 400; } .err:empty, #done:empty { display: none; } #done { margin-top: 18px; font-weight: 400; max-width: 44em; }
+.notes { padding: 0 var(--pad) clamp(80px, 10vw, 150px); } dl { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px clamp(20px, 3.4vw, 60px); } dt { color: var(--dawn); font-size: 19px; } dd { margin: 4px 0 0; font-weight: 400; font-size: 16px; }
+.foot { padding: 32px var(--pad) 60px; font-size: 14px; font-weight: 400; line-height: 1.9; color: var(--mute); } .foot-name { font-size: 18px; letter-spacing: .16em; color: var(--ink); margin-bottom: 4px; }
+:focus-visible { outline: 2px solid var(--dawn); outline-offset: 4px; }
+@media (max-width: 960px) { dl { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .night { display: block; padding: 60px var(--pad) 0; } .window { display: none; } .steps { padding: 0; } .steps article { min-height: 0; gap: 20px; padding: 26px 0; } .steps article > img { display: block; width: 46%; flex: none; margin-left: -14px; } .steps time { font-size: clamp(44px, 15vw, 96px); } .steps .now time { color: inherit; } .steps h2 { margin-top: 6px; }
+  .earth { width: 420vw; height: 420vw; margin-left: -210vw; top: 62%; } .earth::before, .earth::after { background: linear-gradient(90deg, #16224f 38%, #4a4a92 46%, #d57f6c 54%, #ffb469 59%, #ffe3b4 61%, #ff9d63 66%); }
+  .route { flex-wrap: wrap; } .dur { order: 3; width: 100%; text-align: center; margin-top: 8px; } .route b { font-size: clamp(50px, 17vw, 110px); }
+  .go label, .go .btn { flex: 1 1 100%; } .suites img { border-radius: 64px; } .cabin { margin: 0 -8px; padding-left: 52px; padding-right: 12px; }
+}
+@media (max-width: 430px) { dl { grid-template-columns: 1fr; gap: 20px; } .logo span { display: none; } .hero h1 { font-size: clamp(22px, 7.6vw, 30px); letter-spacing: .04em; white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .window img, .steps time { transition: none; } }
+
+/* ---- 下のページへの案内 ---- */
+/* ページの案内 */
+.gnav { display: flex; gap: 0 4px; margin: 0 0 0 auto; font-size: 16px; } .gnav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; text-decoration: none; white-space: nowrap; } .gnav a:hover, .gnav [aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; }
+@media (max-width: 860px) { .head { flex-wrap: wrap; row-gap: 4px; } .gnav { order: 3; width: calc(100% + 24px); margin: 0 -12px; } }
+@media (max-width: 350px) { .gnav a { padding: 0 9px; } }
+.fnav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 14px; font-size: 15px; } .fnav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-underline-offset: 6px; text-decoration-thickness: 1px; }

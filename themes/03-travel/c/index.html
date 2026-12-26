@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>宵渡の旅（見本・架空の旅の会社）｜C 空と宿をひとつの旅程で見せる案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mihon" role="note">見本（架空の旅の会社です）　名前・便・宿・料金はすべて作り物です</p>
+<header class="head"><a class="logo" href="#top">宵渡の旅</a><nav aria-label="おもな案内"><a href="#plan">旅程を組む</a><a href="sky.html">空</a><a href="inn.html">宿</a><a href="days.html">すごし方</a><a href="ask.html">相談</a></nav></header>
+<main id="top">
+  <section class="hero" aria-labelledby="t">
+    <div class="view" id="view" role="img" aria-label="夜の住まいの玄関先に止まる、黒い車"><img class="scene on" src="img/s1.jpg" alt=""><img class="scene" src="img/s2.jpg" alt=""><img class="scene" src="img/s3.jpg" alt=""><img class="scene" src="img/s4.jpg" alt=""><img class="scene" src="img/s5.jpg" alt=""></div>
+    <div class="hero-text" data-over-photo><h1 id="t">玄関から、宿の灯りまで。</h1><p>送り迎えと夜の便と海の宿を、ひとつにした旅です。</p></div>
+    <div class="stops" role="group" aria-label="旅の一晩目">
+      <button type="button" aria-pressed="true"><time>18:30</time>ご自宅へお迎え</button>
+      <button type="button"><time>19:20</time>専用の待合</button>
+      <button type="button"><time>20:10</time>離陸</button>
+      <button type="button"><time>21:50</time>月の海ぞいを車で</button>
+      <button type="button"><time>22:40</time>宿の灯り</button>
+    </div>
+    <p class="stop-note" id="note" aria-live="polite">運転手が、荷物を玄関でお預かりします。次に手にするのは、宿のお部屋です。</p>
+  </section>
+
+  <section id="plan" class="plan" aria-labelledby="p-t">
+    <h2 id="p-t">旅程を組む</h2>
+    <form id="form">
+      <fieldset><legend>泊数</legend><label><input type="radio" name="n" value="2" checked><span>2泊</span></label><label><input type="radio" name="n" value="3"><span>3泊</span></label><label><input type="radio" name="n" value="4"><span>4泊</span></label></fieldset>
+      <fieldset><legend>人数</legend><label><input type="radio" name="p" value="1"><span>1名</span></label><label><input type="radio" name="p" value="2" checked><span>2名</span></label><label><input type="radio" name="p" value="3"><span>3名</span></label></fieldset>
+      <fieldset><legend>すごし方<a href="days.html">三つのちがい</a></legend><label><input type="radio" name="w" value="rest" checked><span>何もしない</span></label><label><input type="radio" name="w" value="eat"><span>食べる</span></label><label><input type="radio" name="w" value="sea"><span>海へ出る</span></label></fieldset>
+    </form>
+    <div class="result" aria-live="polite">
+      <ol id="days"></ol>
+      <p class="total"><span id="who">2名・2泊3日</span><b id="sum">596,000円</b><small id="each">お一人 298,000円（見本の料金・税とサービス料こみ）</small></p>
+    </div>
+    <noscript><p>旅程の組み立てには JavaScript を使います。お電話でもご案内します。</p></noscript>
+  </section>
+
+  <section id="incl" class="incl" aria-labelledby="i-t">
+    <h2 id="i-t">ふくまれる物</h2>
+    <dl>
+      <div><dt>空</dt><dd>行き帰りの便。全席、窓側です。<a href="sky.html">くわしく</a></dd></div>
+      <div><dt>宿</dt><dd>海ノ庭の一室と、朝夕の食事。<a href="inn.html">くわしく</a></dd></div>
+      <div><dt>道</dt><dd>ご自宅から宿まで、すべての車と運転手。</dd></div>
+      <div><dt>荷</dt><dd>玄関でお預かりし、お部屋に置いておきます。</dd></div>
+    </dl>
+  </section>
+
+  <section id="ask" class="ask" aria-labelledby="k-t">
+    <h2 id="k-t">担当が、おうかがいします</h2>
+    <p>担当が一人つき、お帰りまで同じ者がご案内します。</p>
+    <a class="btn" id="go" href="ask.html">この旅程で相談する</a>
+    <p class="tel">電話 00-0000-0000（見本の番号）　10:00〜19:00</p>
+  </section>
+</main>
+<footer class="foot"><p>宵渡の旅</p><p>このページは Web 制作の見本です。実在の旅行会社・航空会社・宿とは関係ありません。写真はどれもイメージ（生成した画像・見本）。</p></footer>
+<script src="trip.js"></script>
+<script>
+(() => {
+  // 一晩目：えらんだ場面の写真に、ゆっくり替える
+  const view = document.getElementById('view'), scenes = [...view.querySelectorAll('.scene')], note = document.getElementById('note'), stops = [...document.querySelectorAll('.stops button')];
+  const NOTE = ['運転手が、荷物を玄関でお預かりします。次に手にするのは、宿のお部屋です。', '搭乗までの50分は、小さな待合で。手続きは、すわったまま終わります。', '八席だけの便です。雲をぬけるころ、温かい椀をお持ちします。', '空港から宿まで40分。右の窓に、海と月が見えます。', '着くころに、湯を張っておきます。夕食は、何時からでも。'];
+  const SEEN = ['夜の住まいの玄関先に止まる、黒い車', '灯りをひとつだけつけた待合。窓の外に小さな飛行機', '月に照らされた雲の上をのぼる飛行機', '月の映る海ぞいの道を走る車', '足もとの灯りが続く石の道と、灯りのついた宿']; // 目で見られない方に読まれる説明
+  const go = i => { scenes.forEach((s, k) => s.classList.toggle('on', k === i)); view.setAttribute('aria-label', SEEN[i]); note.textContent = NOTE[i]; stops.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); };
+  stops.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  // 旅程と料金の元は trip.js
+  const f = document.getElementById('form'), yen = TRIP.yen; TRIP.fill(f);
+  const draw = () => { const d = new FormData(f), n = +d.get('n'), p = +d.get('p'), w = d.get('w');
+    const rows = TRIP.days(n, w);
+    document.getElementById('days').innerHTML = rows.map((t, i) => `<li><b>${i + 1}日目</b><span>${t}</span></li>`).join('');
+    const each = TRIP.each(n, p, w);
+    document.getElementById('who').textContent = `${p}名・${n}泊${n + 1}日`; document.getElementById('sum').textContent = yen(each * p); document.getElementById('each').textContent = `お一人 ${yen(each)}（見本の料金・税とサービス料こみ）`; document.getElementById('go').href = `ask.html?n=${n}&p=${p}&w=${w}`; };
+  f.addEventListener('change', draw); draw();
+})();
+</script>
+</body>
+</html>

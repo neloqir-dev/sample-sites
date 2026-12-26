@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>汐灯水族館（見本・架空の水族館）｜C 海面から、1,000m まで降りていく案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <p class="mihon" role="note">見本（架空の水族館です）　名前・住所・電話・料金・予定・混みぐあいはすべて作り物です</p>
+  <div class="head">
+    <a class="logo" href="#top">汐灯水族館</a><nav class="gnav" aria-label="おもな案内"><a href="floors.html">三つの階</a><a href="plan.html">回り方</a><a href="visit.html">来館</a><a href="ticket.html">入館券</a></nav>
+    <a class="btn" href="#ticket">入館券をえらぶ</a>
+  </div>
+</header>
+
+<aside class="gauge" aria-label="いまの深さ">
+  <p class="gauge-now" aria-hidden="true"><span id="depth-num">0</span><small>m</small></p>
+  <ol>
+    <li><a href="#top">海面</a></li>
+    <li><a href="#f1">群れの海</a></li>
+    <li><a href="#b1">海月の間</a></li>
+    <li><a href="#b2">闇の間</a></li>
+  </ol>
+</aside>
+
+<main>
+  <section id="top" class="surface" data-depth="0" aria-labelledby="t">
+    <div class="bg" role="img" aria-label="海の中から見上げた水面。ウミガメが一匹、光の中を泳いでいる"></div>
+    <div class="surface-text" data-over-photo>
+      <h1 id="t">きょう、どこまで<br>潜りますか。</h1>
+      <p>海面から深さ 1,000m までを、三つの階で降りていく水族館です。</p>
+    </div>
+    <dl class="today" data-over-photo>
+      <div><dt id="state">きょうの開館</dt><dd><span class="nb">9:30–21:00</span></dd></div>
+      <div><dt>つぎの予定</dt><dd><time id="next-time">11:00</time><small id="next-name">群れの海の餌の時間（1階）</small></dd></div>
+      <div><dt>一周のめやす</dt><dd><span class="nb">90分</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="f1" class="floor" data-depth="10" aria-labelledby="f1-t">
+    <div class="bg" role="img" aria-label="水面の光がさす大水槽の小魚の群れと、見上げる親子の影"></div>
+    <div class="floor-text" data-over-photo>
+      <h2 id="f1-t">群れの海</h2>
+      <p>スロープの先に、高さ 9m の大水槽。小魚の群れが、光のほうへ向きを変えます。</p>
+      <p class="facts">1階。およそ30分、<span class="nb">座れる所は40席</span></p>
+    </div>
+  </section>
+
+  <section id="b1" class="floor right" data-depth="200" aria-labelledby="b1-t">
+    <div class="bg" role="img" aria-label="青い水の中を、大小のミズクラゲがのぼっていく"></div>
+    <div class="floor-text" data-over-photo>
+      <h2 id="b1-t">海月の間</h2>
+      <p>ここから照明が落ちます。円い部屋に、十二のクラゲの水槽。声をひそめたくなる広さです。</p>
+      <p class="facts">地下1階。およそ25分、エレベーターと授乳室があります</p>
+    </div>
+  </section>
+
+  <section id="b2" class="floor" data-depth="1000" aria-labelledby="b2-t">
+    <div class="bg" role="img" aria-label="真っ暗な水の中で、虹色のすじを光らせるクシクラゲ"></div>
+    <div class="floor-text" data-over-photo>
+      <h2 id="b2-t">闇の間</h2>
+      <p>明かりは足もとの線だけ。入口のいすで三分ほど目を慣らすと、小さな光が見えてきます。</p>
+      <p class="facts">地下2階。およそ20分、明るい回り道もあります</p>
+    </div>
+  </section>
+
+  <section class="day" data-depth="1000" aria-labelledby="day-t">
+    <div>
+      <h2 id="day-t">きょうの予定</h2>
+      <ol id="schedule">
+        <li data-time="11:00"><time>11:00</time><p>群れの海の餌の時間<span class="nb">（1階）</span></p></li>
+        <li data-time="14:00"><time>14:00</time><p>解説「クラゲが光るしくみ」<span class="nb">（地下1階）</span></p></li>
+        <li data-time="16:30"><time>16:30</time><p>群れの海の餌の時間<span class="nb">（1階）</span></p></li>
+        <li data-time="18:00"><time>18:00</time><p>照明を落とす、夜の水族館<span class="nb">（全館）</span></p></li>
+        <li data-time="19:00"><time>19:00</time><p>飼育員と歩く闇の間<span class="nb">（地下2階、先着12名）</span></p></li>
+      </ol>
+    </div>
+    <figure class="tide">
+      <h3>すいている時間</h3>
+      <svg viewBox="0 0 600 220" role="img" aria-label="混みぐあいの波。10時は少なめ、14時がいちばん多く、18時から静かになる（見本の数）">
+        <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd3cf" stop-opacity=".55"/><stop offset="1" stop-color="#5fd3cf" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 133 C40 120 80 108 120 86 S200 29 240 29 S320 50 360 76 S440 130 480 143 S560 160 600 162 L600 220 L0 220 Z" fill="url(#w)"/>
+        <path d="M0 133 C40 120 80 108 120 86 S200 29 240 29 S320 50 360 76 S440 130 480 143 S560 160 600 162" fill="none" stroke="#8fe6e2" stroke-width="2"/>
+      </svg>
+      <p class="hours" aria-hidden="true"><span>10時</span><span>12時</span><span>14時</span><span>16時</span><span>18時</span><span>20時</span></p>
+      <figcaption>ゆっくり見るなら、18時からがおすすめです。<small>混みぐあいは見本の数です</small></figcaption>
+    </figure>
+  </section>
+
+  <section id="ticket" class="ticket" data-depth="0" aria-labelledby="ticket-t">
+    <h2 id="ticket-t">入館券</h2>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>入館する時間</legend>
+        <div class="slots">
+          <label><input type="radio" name="slot" value="day" checked><span><b>昼の券</b>9:30–18:00</span></label>
+          <label><input type="radio" name="slot" value="night"><span><b>夜の券</b>18:00–20:00</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>人数</legend>
+        <div class="counts">
+          <div class="count" data-day="2800" data-night="2200" data-name="大人"><p><b>大人</b><span class="unit">2,800円</span></p><button type="button" data-d="-1" aria-label="大人をへらす">−</button><output>2</output><button type="button" data-d="1" aria-label="大人をふやす">＋</button></div>
+          <div class="count" data-day="1400" data-night="1100" data-name="子ども"><p><b>子ども</b><small>6〜15歳</small><span class="unit">1,400円</span></p><button type="button" data-d="-1" aria-label="子どもをへらす">−</button><output>0</output><button type="button" data-d="1" aria-label="子どもをふやす">＋</button></div>
+          <div class="count" data-day="700" data-night="500" data-name="幼児"><p><b>幼児</b><small>3〜5歳</small><span class="unit">700円</span></p><button type="button" data-d="-1" aria-label="幼児をへらす">−</button><output>0</output><button type="button" data-d="1" aria-label="幼児をふやす">＋</button></div>
+        </div>
+      </fieldset>
+      <div class="pay">
+        <p>合計<b id="sum" aria-live="polite">5,600円</b><small>見本の料金・税込。2歳以下は無料</small></p>
+        <button class="btn big">この券を買う</button>
+        <p id="done" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="access" class="access" data-depth="0" aria-labelledby="access-t">
+    <div>
+      <h2 id="access-t">行き方</h2>
+      <p>港灯駅から海ぞいに歩いて、約8分。<br>港灯市 灯台岬 1-1（架空の住所）</p>
+      <p>駐車場 120台。休館日は2月の第2水曜日。<br>電話 <span class="nb">00-0000-0000</span>（見本の番号）</p>
+    </div>
+    <div class="qa">
+      <details><summary>暗い所が苦手な子どもと一緒でも大丈夫ですか</summary><p>地下2階には、明るい回り道があります。順路の途中で1階に戻ることもできます。</p></details>
+      <details><summary>写真は撮れますか</summary><p>フラッシュを使わなければ、全館で撮れます。闇の間では、画面の明るさを下げてください。</p></details>
+      <details><summary>ベビーカーや車いすで回れますか</summary><p>全部の階を回れます。階のあいだは、エレベーターをお使いください。</p></details>
+      <details><summary>再入館はできますか</summary><p>当日なら、出口で手にスタンプを押すと、何度でも入れます。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html" aria-current=page>トップ</a><a href="floors.html">三つの階</a><a href="plan.html">回り方</a><a href="visit.html">来館</a><a href="ticket.html">入館券</a></nav><p class="foot-name">汐灯水族館</p>
+  <p>このページは Web 制作の見本です。実在の水族館・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p>
+</footer>
+
+<script>
+(() => {
+  // 開館の時間と次の予定：予定は上の一覧（data-time）だけを直せばよい
+  const OPEN = 9 * 60 + 30, CLOSE = 21 * 60, LAST = 20 * 60, $ = i => document.getElementById(i);
+  const min = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+  $('state').textContent = now < OPEN ? 'きょうの開館' : now < LAST ? 'ただいま開館中' : now < CLOSE ? '入館は終わりました' : 'あすの開館';
+  const items = [...document.querySelectorAll('#schedule li')], next = items.find(li => min(li.dataset.time) > now), show = next || items[0];
+  items.forEach(li => { if (next && min(li.dataset.time) <= now) li.classList.add('past'); });
+  $('next-name').textContent = show.querySelector('p').textContent;
+  show.classList.add('is-next'); show.querySelector('p').insertAdjacentHTML('beforeend', `<span class="tag">${next ? 'つぎ' : 'あす'}</span>`);
+  $('next-time').textContent = (next ? '' : 'あす ') + show.dataset.time;
+  // 深さの計
+  const secs = [...document.querySelectorAll('main > section')], links = [...document.querySelectorAll('.gauge a')], gauge = document.querySelector('.gauge'), num = $('depth-num');
+  const update = () => {
+    const y = scrollY + innerHeight * .5; let i = 0; secs.forEach((s, k) => { if (s.offsetTop <= y) i = k; });
+    const a = secs[i], b = secs[Math.min(i + 1, 3)], t = Math.max(0, Math.min(1, (y - a.offsetTop) / a.offsetHeight));
+    num.textContent = Math.round(+a.dataset.depth + (b.dataset.depth - a.dataset.depth) * Math.max(0, t - .5) * 2).toLocaleString('ja-JP');
+    links.forEach((l, k) => k === Math.min(i, 3) ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    gauge.classList.toggle('off', i > 3); gauge.classList.toggle('start', i === 0); gauge.inert = i > 3;
+  };
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+  // 入館券
+  const f = $('form'), rows = [...f.querySelectorAll('.count')], yen = n => n.toLocaleString('ja-JP') + '円', val = r => +r.querySelector('output').textContent;
+  const calc = () => { const k = f.slot.value; let s = 0; rows.forEach(r => { r.querySelector('.unit').textContent = yen(+r.dataset[k]); s += r.dataset[k] * val(r); r.querySelector('[data-d="-1"]').disabled = val(r) === 0; }); $('sum').textContent = yen(s); return s; };
+  f.addEventListener('change', calc);
+  f.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const o = b.parentNode.querySelector('output'); o.textContent = Math.max(0, Math.min(9, +o.textContent + +b.dataset.d)); calc(); });
+  f.addEventListener('submit', e => { e.preventDefault(); const s = calc(); if (!s) { $('done').textContent = '人数を1名以上にしてください'; return; }
+    f.querySelector('.big').disabled = true; $('done').textContent = `${f.slot.value === 'day' ? '昼' : '夜'}の券、${rows.filter(val).map(r => r.dataset.name + val(r) + '名').join('・')}、${yen(s)}で受けつけました。本番では、このあと日にちをえらび、メールで券が届きます。見本のため、送信も支払いもされていません。`; });
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>申しこむ｜宵渡（見本・架空の旅）｜D 飛行機に乗って宿へ着くまでの案</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-ask">
+<p class="mihon" role="note">見本（架空の旅です）　名前・便・住所・電話・料金はすべて作り物です</p>
+<header class="head"><a class="logo" href="index.html">宵渡</a><nav class="menu" aria-label="ページ"><a href="flight.html">便</a><a href="rooms.html">部屋</a><a href="table.html">湯と食</a><a href="ask.html" aria-current="page">申しこむ</a></nav></header>
+<main id="top">
+  <section class="shio"><h1>旅のしおりを、<br>書いておきます。</h1><p>下でえらぶと、行程が書きかわります。</p><ol id="shiori" aria-live="polite"></ol></section>
+  <section class="go" id="go" aria-labelledby="go-t"><h2 id="go-t">一夜を、<br>申しこむ。</h2><form id="f" novalidate>
+      <fieldset><legend>お部屋</legend><div class="moons">
+        <label><input type="radio" name="r" value="86000" checked><span><i style="--m:-34%"></i><b>汀</b>62㎡<br>檜の内湯</span></label>
+        <label><input type="radio" name="r" value="124000"><span><i style="--m:-66%"></i><b>沖</b>84㎡<br>石の露天</span></label>
+        <label><input type="radio" name="r" value="210000"><span><i style="--m:-240%"></i><b>離れ</b>130㎡<br>露天と水盤</span></label>
+      </div></fieldset>
+      <div class="two"><label class="fld">泊まる夜<select name="n"><option value="1">1泊</option><option value="2" selected>2泊</option><option value="3">3泊</option></select></label><label class="fld">人数<select name="p"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option></select></label></div>
+      <label class="fld">東都を出る日<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"><small class="err" id="date-err" role="alert"></small></label>
+      <label class="fld">メール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required autocomplete="email" data-err="メールの形を確かめてください" aria-describedby="mail-err"><small class="err" id="mail-err" role="alert"></small></label>
+      <p class="sum" aria-live="polite"><b id="sum"></b><small>往復の便（お一人 124,000円）、お部屋、朝夕の食事、送迎まで。見本の料金・税込</small></p>
+      <button class="btn send">この夜を申しこむ</button><p class="done" role="status"></p>
+    </form>
+    <dl><div><dt>行きの便</dt><dd><span class="nb">19:10 東都</span>から<span class="nb">21:20 南灯</span><small>毎日1便、八席</small></dd></div><div><dt>帰りの便</dt><dd><span class="nb">16:00 南灯</span>から<span class="nb">18:10 東都</span></dd></div><div><dt>車で来る</dt><dd>門の前に7台。最後の 3km は、灯りのない道です</dd></div><div><dt>宿</dt><dd>南灯町 岬 7<small>架空の住所</small></dd></div><div><dt>電話</dt><dd><span class="nb">00-0000-0000</span><small>見本の番号、9:00〜20:00</small></dd></div></dl></section>
+  <section class="faq" aria-labelledby="q-t"><h2 id="q-t">申しこむ前に</h2><div><details><summary>日にちを変えられますか</summary><p>出発の7日前までは、何度でも無料です。それより後の取りやめは、合計の半分をいただきます。</p></details><details><summary>一人でも泊まれますか</summary><p>はい。どの部屋も、お一人からです。料金は、お一人分のままです。</p></details><details><summary>飛行機が遅れたら</summary><p>宿の車は、着くまでお待ちします。連絡はいりません。</p></details><details><summary>子どもの料金は</summary><p>2歳までは無料です。3歳からは、お電話でお聞きください。</p></details></div></section>
+</main>
+<footer class="foot"><p>宵渡</p><p>このページは Web 制作の見本です。実在の宿・航空会社・空港とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script src="form.js"></script>
+<script src="sub.js"></script>
+</body>
+</html>

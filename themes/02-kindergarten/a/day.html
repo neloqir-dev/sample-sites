@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>園の一日と一年｜くもまど幼稚園（見本・架空の園）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sub">
+<p class="mihon" role="note">見本（架空の幼稚園です）　名前・住所・電話・費用・日程はすべて作り物です</p>
+<header class="head">
+  <a class="logo" href="index.html">くもまど幼稚園</a>
+  <nav aria-label="おもな案内"><a href="day.html" aria-current=page>一日と一年</a><a href="life.html">先生とくらし</a><a href="join.html">入園</a><a href="visit.html">見学・行き方</a></nav>
+  <a class="btn" href="visit.html#form">見学を申しこむ</a>
+  <details class="menu"><summary>メニュー</summary><div><a href="index.html">トップ</a><a href="day.html" aria-current=page>一日と一年</a><a href="life.html">先生とくらし</a><a href="join.html">入園</a><a href="visit.html">見学・行き方</a></div></details>
+</header>
+<main id="top">
+  <section class="title"><h1>空しだいで、<br class="sp">一日が変わります</h1><p>天気と曜日をえらぶと、その日のすごし方が出ます。</p></section>
+  <section class="clockday" aria-label="一日のすごし方">
+    <div class="pick" role="group" aria-label="どんな日"><button type="button" data-k="sun" aria-pressed="true">晴れの日</button><button type="button" data-k="rain" aria-pressed="false">雨の日</button><button type="button" data-k="wed" aria-pressed="false">水曜日</button></div>
+    <ol id="tl" aria-live="polite"></ol>
+    <noscript><p>8:30 登園、9:30 外の時間、11:45 給食、12:45 部屋の遊び、13:15 絵本、14:00 降園。</p></noscript>
+  </section>
+  <section class="year" aria-labelledby="y"><h2 id="y">一年</h2><ol><li><img src="img/ant.jpg" alt="しゃがんだ園児が、虫めがねで地面を見ている" loading="lazy"><div><h3>春</h3><b>4月〜5月</b><p>入園式、遠足。ダンゴムシの家を、みんなで作ります。</p></div></li><li><img src="img/rain.jpg" alt="黄色い傘と長ぐつの園児が、上を向いて笑っている" loading="lazy"><div><h3>梅雨と夏</h3><b>6月〜8月</b><p>雨の散歩、水遊び。夏まつりは、夕方から保護者の方も。</p></div></li><li><img src="img/leaf.jpg" alt="園児が、大きなオレンジ色の葉を頭の上に持ち上げて笑っている" loading="lazy"><div><h3>秋</h3><b>9月〜11月</b><p>運動会、いもほり。落ち葉のプールは、毎年2日だけです。</p></div></li><li><img src="img/up.jpg" alt="黄色い帽子の園児が、口をあけて空を指さしている" loading="lazy"><div><h3>冬</h3><b>12月〜3月</b><p>もちつき、発表会。寒い朝は、氷をさがしに行きます。</p></div></li></ol><p class="note">写真はどれもイメージ（生成した画像・見本）</p></section>
+  <section class="bring" aria-labelledby="b"><h2 id="b">毎日の持ち物</h2><ul><li>着がえ 1組</li><li>水筒（水かお茶）</li><li>手ふきタオル</li><li>ビニール袋 2枚</li></ul><p>砂だらけの服は、袋に入れてお返しします。よごれてもいい服で来てください。</p></section>
+</main>
+<footer class="foot"><p>くもまど幼稚園</p><nav aria-label="ページの一覧"><a href="index.html">トップ</a><a href="day.html">一日と一年</a><a href="life.html">先生とくらし</a><a href="join.html">入園</a><a href="visit.html">見学・行き方</a></nav><p>このページは Web 制作の見本です。実在の園・団体とは関係ありません。写真は生成した画像で、写っている子どもと先生は実在しません。</p></footer>
+<script>
+(() => {
+  const DAY = {
+    sun: [['8:30', '登園', '門で、先生と手を合わせます。'], ['9:30', '外の時間', '園庭か、歩いて10分の丘へ。することは決めません。'], ['11:45', '給食', '園の台所で作った、できたてです。'], ['12:45', '部屋の遊び', '積み木、絵の具、つづきの工作。眠い子は横になります。'], ['13:15', '絵本', '毎日15分。'], ['14:00', '降園', 'お迎えの方に、その日のことを一つお話しします。']],
+    rain: [['8:30', '登園', 'かさを、自分でたたみます。'], ['9:30', '雨の散歩', '小雨なら、かっぱで出ます。強い雨の日は、ホールで体を動かします。'], ['11:45', '給食', '着がえてから、温かい汁物を。'], ['12:45', '部屋の遊び', '集めてきた雨つぶの音を、楽器でまねします。'], ['13:15', '絵本', '雨の日は、もう一冊おまけがあります。'], ['14:00', '降園', '長ぐつは、園で洗ってお返しします。']],
+    wed: [['8:30', '登園', 'お弁当は、クラスのかごへ。'], ['9:30', '外の時間', '丘の上まで歩く日です。'], ['11:30', 'お弁当', '晴れたら、丘の上で食べます。'], ['12:45', '部屋の遊び', '3歳から5歳まで、まざって遊びます。'], ['13:15', '絵本', '5歳の子が、小さい子に読みます。'], ['14:00', '降園', '空のお弁当箱を、忘れずに。']] };
+  const tl = document.getElementById('tl'), bs = [...document.querySelectorAll('.pick button')];
+  const draw = k => { tl.className = k; tl.innerHTML = DAY[k].map(([t, h, x]) => `<li><time>${t}</time><div><h3>${h}</h3><p>${x}</p></div></li>`).join(''); bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); };
+  bs.forEach(b => b.addEventListener('click', () => draw(b.dataset.k))); draw('sun');
+})();
+</script>
+</body>
+</html>

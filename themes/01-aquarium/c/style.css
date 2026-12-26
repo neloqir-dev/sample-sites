@@ -1,0 +1,77 @@
+/* 汐灯水族館 C：ページそのものが海。海面の写真から始まり、下へ行くほど暗くなる。写真どうしは、ふちを重ねて一つの水にする。 */
+:root { color-scheme: dark; --ink: #eaf5f6; --mute: #a4babf; --teal: #8fe6e2; --sand: #f2d9a8; --line: rgba(220, 240, 242, .2);
+  --pad: clamp(20px, 6vw, 112px); --sans: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #000304; color: var(--ink); font: 300 17px/2 var(--sans); letter-spacing: .04em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+a { color: inherit; } h1, h2, h3, p, figure { margin: 0; } h1, h2, h3 { font-weight: 200; text-wrap: balance; word-break: keep-all; letter-spacing: .1em; }
+p, dd, small, li, figcaption { text-wrap: pretty; } .nb, time { white-space: nowrap; } small { font-size: 14px; color: var(--mute); }
+.mihon { background: #06191d; color: #cfe3e5; font-size: 13px; line-height: 1.6; letter-spacing: 0; text-align: center; padding: 6px 12px; }
+.top { position: relative; z-index: 6; background: #06191d; }
+.head { position: absolute; inset: 100% 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px var(--pad); }
+.logo { font-size: 19px; font-weight: 400; letter-spacing: .2em; text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; color: #04171b; text-shadow: none; background: rgba(234, 245, 246, .92); border-radius: 99px; padding: 0 22px 0 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--ink); color: #04171b; font: 600 15px/1.5 var(--sans); letter-spacing: .04em; text-decoration: none; cursor: pointer; white-space: nowrap; } .btn:hover { background: var(--teal); }
+
+/* 海面 */
+.bg { position: absolute; inset: 0; background: center / cover no-repeat; }
+.surface { position: relative; min-height: clamp(660px, 108svh, 1200px); display: flex; flex-direction: column; justify-content: flex-end; padding: 200px var(--pad) clamp(90px, 13svh, 150px); }
+.surface .bg { background-image: url(img/surface.jpg); background-position: 60% 0; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.surface-text, .today { position: relative; } .surface-text { width: fit-content; max-width: calc(100% - 90px); } .surface h1 { font-size: clamp(36px, 6vw, 96px); line-height: 1.45; }
+.surface-text p { margin-top: 18px; max-width: 34em; font-weight: 400; }
+.today { display: flex; flex-wrap: wrap; gap: 20px clamp(32px, 5vw, 88px); margin: clamp(32px, 5svh, 60px) 0 0; } .today dt { font-size: 14px; color: var(--teal); font-weight: 400; } .today dd { margin: 0; font-size: 28px; font-weight: 200; line-height: 1.5; } .today small { display: block; font-size: 15px; font-weight: 400; color: var(--ink); line-height: 1.7; }
+
+/* 三つの階。画面いっぱいの水 */
+.floor { position: relative; min-height: clamp(620px, 118svh, 1300px); display: flex; align-items: flex-end; padding: 0 var(--pad) clamp(130px, 22svh, 240px); margin-top: -12svh; }
+.floor .bg { -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 66%, transparent 98%); mask-image: linear-gradient(transparent, #000 24%, #000 66%, transparent 98%); }
+#f1 .bg { background-image: linear-gradient(90deg, rgba(0, 12, 16, .72), transparent 60%), url(img/f1.jpg); background-position: center 60%; }
+#b1 .bg { background-image: linear-gradient(270deg, rgba(0, 3, 22, .78), transparent 62%), url(img/l-jelly.jpg); }
+#b2 .bg { background-image: linear-gradient(90deg, rgba(0, 2, 4, .8), transparent 62%), url(img/comb.jpg); }
+.floor-text { position: relative; max-width: 26em; } .floor.right .floor-text { margin-left: auto; margin-right: clamp(0px, 9vw, 150px); }
+.floor h2 { font-size: clamp(40px, 6vw, 92px); line-height: 1.4; margin-bottom: 14px; } .floor p { font-weight: 400; } .facts { margin-top: 14px; color: var(--teal); font-size: 15px; }
+
+/* 深さの計：細い一本の線を、光の点が降りる */
+.gauge { position: fixed; z-index: 5; right: clamp(20px, 3vw, 52px); top: 50%; transform: translateY(-50%); text-align: right; transition: opacity .4s; text-shadow: 0 0 10px #000a0d, 0 0 3px #000a0d; } .gauge.off { opacity: 0; pointer-events: none; }
+.gauge-now { font-size: 30px; font-weight: 200; line-height: 1.2; } .gauge-now small { margin-left: 4px; color: var(--ink); }
+.gauge ol { list-style: none; margin: 10px 0 0; padding: 0; } .gauge a { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 60px; padding-right: 26px; font-size: 14px; font-weight: 400; text-decoration: none; }
+.gauge a::before { content: ""; position: absolute; right: 5px; top: 0; bottom: 0; width: 1px; background: rgba(234, 245, 246, .5); }
+.gauge a::after { content: ""; position: absolute; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); transition: transform .4s, box-shadow .4s; }
+.gauge a[aria-current]::after { transform: scale(1.9); box-shadow: 0 0 14px 4px var(--teal); } .gauge a[aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; }
+
+.day { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 64px clamp(40px, 8vw, 150px); padding: clamp(40px, 6vw, 100px) var(--pad) clamp(90px, 11vw, 180px); align-items: end; }
+.day h2, .ticket h2, .access h2 { font-size: clamp(30px, 3.6vw, 54px); line-height: 1.5; } .day h3 { font-size: 24px; }
+#schedule { list-style: none; margin: 28px 0 0; padding: 0; } #schedule li { display: grid; grid-template-columns: 5.4em 1fr; align-items: baseline; padding: 15px 0; } #schedule time { font-size: 24px; font-weight: 200; line-height: 1.5; } #schedule p { font-weight: 400; }
+.past { color: var(--mute); } .is-next { color: var(--sand); } .tag { display: inline-block; margin-left: 12px; padding: 0 12px; border-radius: 99px; background: var(--sand); color: #1c1405; font-size: 13px; line-height: 1.8; font-weight: 600; }
+.tide svg { display: block; width: 100%; height: auto; margin-top: 16px; } .hours { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute); } .hours span { white-space: nowrap; } figcaption { margin-top: 14px; font-weight: 400; } figcaption small { display: block; }
+
+/* 入館券：また明るい所へ */
+.ticket { background: radial-gradient(120% 90% at 50% 0, #0d3a42, #04161a 70%); border-radius: clamp(36px, 7vw, 110px) clamp(36px, 7vw, 110px) 0 0; padding: clamp(64px, 8vw, 130px) var(--pad); }
+form { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px clamp(40px, 8vw, 150px); margin-top: 32px; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } form > fieldset { grid-column: 1; } legend { padding: 0 0 10px; font-weight: 400; }
+.slots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .slots label { position: relative; cursor: pointer; } .slots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.slots span { display: block; border: 1px solid #7fa3a8; border-radius: 28px; padding: 16px 24px; font-weight: 400; line-height: 1.7; } .slots b { display: block; font-weight: 400; font-size: 20px; } .slots label:hover span { border-color: var(--teal); }
+.slots input:checked + span { background: var(--teal); border-color: var(--teal); color: #04171b; } .slots input:checked + span b::after { content: "✓"; margin-left: 10px; } .slots input:focus-visible + span { outline: 2px solid var(--sand); outline-offset: 3px; }
+.count { display: flex; align-items: center; gap: 6px; padding: 12px 0; } .count p { margin-right: auto; font-weight: 400; line-height: 1.7; } .count b { font-weight: 400; font-size: 19px; margin-right: 10px; } .count small { display: block; } .unit { display: block; font-size: 15px; color: var(--teal); }
+.count button { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid #7fa3a8; background: none; color: var(--ink); font: 300 22px/1 var(--sans); cursor: pointer; padding: 0; } .count button:hover { border-color: var(--teal); color: var(--teal); } .count button:disabled { opacity: .45; cursor: default; } output { width: 2.2em; text-align: center; font-size: 24px; font-weight: 200; }
+.pay { grid-column: 2; grid-row: 1 / 3; align-self: end; } .pay b { display: block; font-weight: 200; font-size: clamp(48px, 6vw, 88px); line-height: 1.3; } .pay small { display: block; } .big { width: 100%; min-height: 64px; margin-top: 24px; font-size: 17px; background: var(--sand); } .big:hover { background: #ffe9bf; } .big:disabled { background: #48686d; color: #fff; cursor: default; } #done { margin-top: 16px; font-size: 16px; font-weight: 400; line-height: 1.9; } #done:empty { display: none; }
+.access { background: #04161a; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px clamp(40px, 8vw, 150px); padding: 0 var(--pad) clamp(80px, 10vw, 150px); font-weight: 400; } .access div > p { margin-top: 20px; }
+summary { cursor: pointer; min-height: 60px; padding: 14px 40px 14px 0; position: relative; list-style: none; } summary::-webkit-details-marker { display: none; } summary::after { content: ""; position: absolute; right: 8px; top: 24px; width: 9px; height: 9px; border: solid var(--teal); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .25s; } [open] summary::after { transform: rotate(225deg); } details { border-bottom: 1px solid var(--line); } details p { padding: 0 40px 20px 0; color: #cfe0e2; }
+.foot { background: #04161a; padding: 36px var(--pad) 64px; font-size: 14px; font-weight: 400; line-height: 1.9; color: var(--mute); } .foot-name { font-size: 18px; letter-spacing: .2em; color: var(--ink); margin-bottom: 6px; }
+:focus-visible { outline: 2px solid var(--sand); outline-offset: 4px; }
+
+@media (max-width: 860px) { .surface-text { max-width: none; }
+  .gauge { top: auto; bottom: 18px; right: 16px; transform: none; background: rgba(2, 18, 22, .92); border-radius: 99px; padding: 8px 20px; } .gauge ol { display: none; } .gauge.start { opacity: 0; } .gauge-now { font-size: 22px; }
+  .day, form, .access { grid-template-columns: minmax(0, 1fr); } .pay { grid-column: 1; grid-row: auto; }
+  .floor.right .floor-text { margin: 0; } #f1 .bg, #b1 .bg, #b2 .bg { background-image: linear-gradient(transparent 40%, rgba(0, 6, 10, .82) 74%), var(--p); } #f1 { --p: url(img/f1.jpg); } #b1 { --p: url(img/l-jelly.jpg); } #b2 { --p: url(img/comb.jpg); } #f1 .bg { background-position: 14% 50%; } #b2 .bg { background-position: 64% 50%; }
+  .surface .bg { background-position: 92% 0; }
+}
+@media (max-width: 480px) { .logo { font-size: 16px; padding: 0 14px 0 18px; letter-spacing: .12em; } .btn { padding: 0 18px; font-size: 14px; } .today { gap: 14px 32px; } .today dd { font-size: 24px; } .slots span { padding: 14px 16px; font-size: 15px; } #schedule li { grid-template-columns: 4.6em 1fr; } .surface h1 { font-size: clamp(30px, 10vw, 40px); } }
+@media (max-width: 340px) { .head { padding: 12px; gap: 8px; } .logo { font-size: 14px; padding: 0 12px; } .btn { padding: 0 14px; } .slots { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gauge, .gauge a::after, summary::after { transition: none; } }
+
+/* ---- 下のページへの案内 ---- */
+/* ページの案内 */
+.gnav { display: flex; gap: 0 4px; margin: 0 0 0 auto; font-size: 16px; } .gnav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; text-decoration: none; white-space: nowrap; } .gnav a:hover, .gnav [aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; }
+@media (max-width: 860px) { .head { flex-wrap: wrap; row-gap: 4px; } .gnav { order: 3; width: calc(100% + 24px); margin: 0 -12px; } }
+@media (max-width: 350px) { .gnav a { padding: 0 9px; } }
+.fnav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 14px; font-size: 15px; } .fnav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.gnav { background: rgba(234, 245, 246, .92); color: #04171b; border-radius: 99px; padding: 2px 12px; font-size: 15px; font-weight: 400; } @media (max-width: 860px) { .gnav { width: auto; margin: 6px 0 0; padding: 0 8px; } .gnav a { padding: 0 9px; } } @media (max-width: 350px) { .gnav { padding: 0 4px; } .gnav a { padding: 0 6px; letter-spacing: 0; } }
+@media (max-width: 860px) { .surface { padding-top: 250px; } }

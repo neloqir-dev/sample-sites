@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>費用｜くもまど幼稚園（見本・架空）｜C</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-cost">
+<p class="mihon" role="note">見本（架空の幼稚園です）　名前・住所・電話・費用・日程はすべて作り物です</p><header class="head"><a class="logo" href="index.html">くもまど幼稚園</a><nav class="gnav" aria-label="おもな案内"><a href="places.html">園の中</a><a href="day.html">一日</a><a href="cost.html" aria-current=page>費用</a><a href="visit.html">見学</a></nav><a class="btn" href="visit.html">見学の日をえらぶ</a></header>
+<main id="top">
+<section class="hi"><h1>いくらかかるかを、<br>先に知る。</h1><p>使う物をえらぶと、ひと月と、はじめの<span class="nb">1年</span>の合計が出ます。</p></section><section class="sheet split"><form id="f"><fieldset><legend>通園バス（月 3,000円）</legend><div class="picks"><label><input type="radio" name="bus" value="0" checked><span>使わない</span></label><label><input type="radio" name="bus" value="3000"><span>使う</span></label></div></fieldset><fieldset><legend>預かり保育（1時間 200円）</legend><div class="picks"><label><input type="radio" name="late" value="0" checked><span>使わない</span></label><label><input type="radio" name="late" value="10"><span>月10時間</span></label><label><input type="radio" name="late" value="20"><span>月20時間</span></label><label><input type="radio" name="late" value="40"><span>月40時間</span></label></div></fieldset><fieldset><legend>制服</legend><div class="picks"><label><input type="radio" name="wear" value="24000" checked><span>新しくそろえる</span></label><label><input type="radio" name="wear" value="0"><span>おさがりを使う</span></label></div></fieldset></form><div class="totals" aria-live="polite"><p>ひと月<b id="m">5,500円</b></p><p class="sub">はじめの<span class="nb">1年</span>（12か月と、入園の時のお金）<b id="y">120,000円</b></p><small>どれも見本の金額・税込です。保育料は、国の無償化の対象という設定で、<span class="nb">0円</span>です。</small></div></section><section class="pad split"><div><h2>金額の中身</h2><dl class="rows"><div><dt>入園料</dt><dd>30,000円<small>入園の時だけ</small></dd></div><div><dt>制服</dt><dd>24,000円<small>帽子、スモック、かばん</small></dd></div><div><dt>給食費</dt><dd>月 5,500円</dd></div><div><dt>通園バス</dt><dd>月 3,000円<small>きょうだいは2人目から半分</small></dd></div><div><dt>預かり保育</dt><dd>1時間 200円<small>おやつこみ</small></dd></div></dl></div><div><h2>あとから増えません</h2><p>遠足と行事のお金は、給食費と一緒にいただく分に入っています。寄付のお願いはしていません。</p><p>おさがりの制服は、園でお預かりしています。見学の時に、大きさを合わせてみてください。</p></div></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="places.html">園の中</a><a href="day.html">一日</a><a href="cost.html" aria-current=page>費用</a><a href="visit.html">見学</a></nav><p class="logo">くもまど幼稚園</p><p>このページは Web 制作の見本です。実在の園・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）で、写っている子どもと先生は実在しません。言葉も作り物です。</p></footer>
+<script src="form.js"></script>
+<script>
+(() => {
+  const f = document.getElementById('f'); f.addEventListener('change', () => { const m = 5500 + +f.bus.value + f.late.value * 200; document.getElementById('m').textContent = yen(m); document.getElementById('y').textContent = yen(m * 12 + 30000 + +f.wear.value); });
+})();
+</script>
+</body>
+</html>

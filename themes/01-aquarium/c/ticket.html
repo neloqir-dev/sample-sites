@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>入館券｜汐灯水族館（見本・架空）｜C</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-ticket">
+<header class="top"><p class="mihon" role="note">見本（架空の水族館です）　名前・住所・電話・料金・予定・混みぐあいはすべて作り物です</p><div class="head"><a class="logo" href="index.html">汐灯水族館</a><nav class="gnav" aria-label="おもな案内"><a href="floors.html">三つの階</a><a href="plan.html">回り方</a><a href="visit.html">来館</a><a href="ticket.html" aria-current=page>入館券</a></nav><a class="btn" href="ticket.html">入館券をえらぶ</a></div></header>
+<main id="top">
+<section class="lead" aria-labelledby="t"><h1 id="t">入館券</h1><p>券はメールで届きます。当日は、画面を見せるだけで入れます。</p></section><form id="f" novalidate><fieldset><legend>入館する時間</legend><div class="slots"><label><input type="radio" name="slot" value="day" checked><span><b>昼の券</b>9:30–18:00</span></label><label><input type="radio" name="slot" value="night"><span><b>夜の券</b>18:00–20:00</span></label></div></fieldset><fieldset><legend>人数</legend><div class="counts"><div class="count" data-day="2800" data-night="2200" data-name="大人"><p><b>大人</b><span class="unit"></span></p><button type="button" data-d="-1" aria-label="大人をへらす">−</button><output>2</output><button type="button" data-d="1" aria-label="大人をふやす">＋</button></div><div class="count" data-day="1400" data-night="1100" data-name="子ども"><p><b>子ども</b><small>6〜15歳</small><span class="unit"></span></p><button type="button" data-d="-1" aria-label="子どもをへらす">−</button><output>0</output><button type="button" data-d="1" aria-label="子どもをふやす">＋</button></div><div class="count" data-day="700" data-night="500" data-name="幼児"><p><b>幼児</b><small>3〜5歳</small><span class="unit"></span></p><button type="button" data-d="-1" aria-label="幼児をへらす">−</button><output>0</output><button type="button" data-d="1" aria-label="幼児をふやす">＋</button></div></div></fieldset><div class="pay"><div class="flds"><label class="fld">来館する日<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"  ><small class="err" id="date-err" role="alert"></small></label><label class="fld">券を受けとるメール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required data-err="メールアドレスを、name@example.com の形で入れてください" aria-describedby="mail-err"  autocomplete="email"><small class="err" id="mail-err" role="alert"></small></label></div><p style="margin-top:28px">合計<b id="sum" aria-live="polite">5,600円</b><small>見本の料金・税込。2歳以下は無料</small></p><button class="btn big send">この券を買う</button><p class="done" id="done" role="status"></p></div></form>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="floors.html">三つの階</a><a href="plan.html">回り方</a><a href="visit.html">来館</a><a href="ticket.html" aria-current=page>入館券</a></nav><p class="foot-name">汐灯水族館</p><p>このページは Web 制作の見本です。実在の水族館・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script src="form.js"></script>
+<script>
+(() => {
+  const f = document.getElementById('f'), rs = [...f.querySelectorAll('.count')], val = r => +r.querySelector('output').textContent;
+  const calc = () => { const k = f.slot.value; let s = 0; rs.forEach(r => { r.querySelector('.unit').textContent = yen(+r.dataset[k]); s += r.dataset[k] * val(r); r.querySelector('[data-d="-1"]').disabled = val(r) === 0; }); document.getElementById('sum').textContent = yen(s); return s; };
+  if (new URLSearchParams(location.search).get('k') === 'night') f.slot.value = 'night';
+  f.addEventListener('change', calc); f.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const o = b.parentNode.querySelector('output'); o.textContent = Math.max(0, Math.min(9, +o.textContent + +b.dataset.d)); calc(); }); calc();
+  sampleForm(f, () => { const s = calc(); if (!s) { document.getElementById('done').textContent = '人数を1名以上にしてください'; return ''; }
+    return `${jaDay(f.date.value)}、${f.slot.value === 'day' ? '昼' : '夜'}の券、${rs.filter(val).map(r => r.dataset.name + val(r) + '名').join('・')}、${yen(s)}で受けつけました。本番では、このあとメールで券が届きます。見本のため、送信も支払いもされていません。`; });
+})();
+</script>
+</body>
+</html>

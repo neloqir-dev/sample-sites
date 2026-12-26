@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>入場券｜百灯の丘（見本・架空のイルミネーション）｜D ふたりの夜</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-ticket">
+<p class="mihon" role="note">見本（架空の催しです）　名前・住所・電話・料金・日程はすべて作り物です</p>
+<header class="head"><a class="logo" href="index.html">百灯の丘</a><nav class="menu" aria-label="ページ"><a href="walk.html">場所</a><a href="keep.html">思い出</a><a href="visit.html">行き方</a><a href="ticket.html" aria-current="page">入場券</a></nav></header>
+<main id="top">
+  <section class="when"><div><h1>空いている夜を、<br>ふたりで見る。</h1><div class="cal" id="cal"><div class="cal-h"><button type="button" id="cal-prev" aria-label="前の月">‹</button><p id="cal-name" aria-live="polite"></p><button type="button" id="cal-next" aria-label="次の月">›</button></div><div class="days" id="cal-days"></div><p id="cal-say" class="cal-say" aria-live="polite" data-moon="1"></p></div><p class="fine">月の形は計算で出した、およその形です。水曜と1月1日は休みです。</p></div>
+    <div class="buy"><div class="tk" id="tk" aria-live="polite"><div class="half l"><i></i><p><b id="tk-day"></b><span id="tk-w"></span></p></div><div class="half r"><i></i><p><b id="tk-t"></b><span id="tk-n"></span></p></div><p class="tk-b" id="tk-b"></p></div><form id="f" novalidate>
+      <label class="fld">日にち<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"><small class="err" id="date-err" role="alert"></small></label>
+      <fieldset class="slots"><legend>入る時刻</legend><label><input type="radio" name="slot" value="17:00" checked><span>17:00</span></label><label><input type="radio" name="slot" value="18:00"><span>18:00</span></label><label><input type="radio" name="slot" value="19:00"><span>19:00</span></label><label><input type="radio" name="slot" value="20:00"><span>20:00</span></label><label><input type="radio" name="slot" value="21:00"><span>21:00</span></label></fieldset>
+      <div class="two"><label class="fld">おとな<small>1,800円</small><select name="adult"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label><label class="fld">小・中学生<small>900円</small><select name="child"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div>
+      <label class="fld">メール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required autocomplete="email" data-err="メールの形を確かめてください" aria-describedby="mail-err"><small class="err" id="mail-err" role="alert"></small></label>
+      <p class="sum" aria-live="polite"><b id="sum"></b><small>小学校へ入る前のお子さんは無料。<span class="nb">見本の料金・税込</span></small></p>
+      <button class="btn send">この夜にする</button><p class="done" role="status"></p>
+    </form></div></section>
+  <section class="faq" aria-labelledby="q-t"><h2 id="q-t">申しこむ前に</h2><div><details><summary>来る日を変えられますか</summary><p>前の日の 23:59 まで、何度でも変えられます。手数料はかかりません。</p></details><details><summary>雨や雪の日も、灯りますか</summary><p>はい、そのまま灯します。かさは入口で借りられます。風が強い日だけ休み、15:00 までにこのページで知らせます。その日の券の代金は、全部お返しします。</p></details><details><summary>券は、どう見せますか</summary><p>メールに届く画面を、入口で見せてください。ひとつの画面で、全員が入れます。</p></details><details><summary>当日でも買えますか</summary><p>入口でも買えます。12月24日と25日は、先に申しこんだ方から入ります。</p></details><details><summary>入れなかった時は</summary><p>電車やバスの遅れで 21:00 を過ぎたら、別の夜に無料で変えられます。</p></details></div></section>
+</main>
+<footer class="foot"><p>百灯の丘</p><p>このページは Web 制作の見本です。実在の催し・施設とは関係ありません。写真はどれもイメージ（生成した画像・見本）で、写っている人は実在しません。</p></footer>
+<script src="form.js"></script>
+<script src="ticket.js"></script>
+<script src="sub.js"></script>
+<script src="two.js"></script>
+</body>
+</html>

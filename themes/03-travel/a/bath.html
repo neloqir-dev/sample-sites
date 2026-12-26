@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>湯｜宵渡 海ノ庭（見本・架空）｜A</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-bath">
+<header class="top"><p class="mihon" role="note">見本（架空の宿です）　名前・住所・電話・料金はすべて作り物です</p><div class="head" data-over-photo><a class="logo" href="index.html">宵渡<span>海ノ庭</span></a><nav class="gnav" aria-label="おもな案内"><a href="rooms.html">客室</a><a href="bath.html" aria-current=page>湯</a><a href="dining.html">食事</a><a href="stay.html">行き方と予約</a></nav></div></header>
+<main id="top">
+<div class="stage"><img src="img/hinoki.jpg" alt="檜の丸い湯船に湯気が立つ。窓の外に月と海" class=on><img src="img/bath.jpg" alt="海と月に面した、湯気の立つ石の露天風呂"><img src="img/oki.jpg" alt="板の間にある丸い石の露天風呂。海の上に月"><img src="img/veranda.jpg" alt="夜明け前の縁側。座布団と鉄瓶の向こうに、静かな海"><form id="pick" class="on-stage" data-over-photo><h1>何時に、入りますか。</h1><fieldset><legend>時刻</legend><div class="picks"><label><input type="radio" name="k" value="0" checked><span>20:00</span></label><label><input type="radio" name="k" value="1"><span>23:00</span></label><label><input type="radio" name="k" value="2"><span>3:00</span></label><label><input type="radio" name="k" value="3"><span>5:30</span></label></div></fieldset><div class="says" aria-live="polite"><div><h2>檜の内湯</h2><p>夕食のあとに。湯船は丸く、どこに座っても窓が正面です。</p></div><div hidden><h2>石の露天</h2><p>縁を低く切ったので、湯がそのまま海へ続いて見えます。</p></div><div hidden><h2>部屋の湯</h2><p>眠れない夜のために、部屋の湯は朝まで温かくしてあります。</p></div><div hidden><h2>湯上がりの縁側</h2><p>鉄瓶に白湯があります。空が明るくなるまで、どうぞ。</p></div></div></form></div><section class="more split"><div><h2>湯のこと</h2><dl class="rows"><div><dt>大きな湯</dt><dd>檜の内湯と、石の露天<small>15:00 から翌 11:00 まで。掃除は 9:00 から30分</small></dd></div><div><dt>貸し切り</dt><dd>石の露天は、45分ずつお貸しします<small>無料。お着きの時に、時間をえらんでください</small></dd></div><div><dt>温度</dt><dd>内湯 41度、露天 40度</dd></div></dl></div><div><h2>お持ちの物</h2><p>手ぬぐい、湯あみ着、小さなお子さん用のいすがあります。体に絵のある方も、貸し切りでどうぞ。</p><a class="btn" href="rooms.html">湯のある部屋を見る</a></div></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="rooms.html">客室</a><a href="bath.html" aria-current=page>湯</a><a href="dining.html">食事</a><a href="stay.html">行き方と予約</a></nav><p class="foot-name">宵渡　海ノ庭</p><p>このページは Web 制作の見本です。実在の宿・会社とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script>
+(() => {
+  const f = document.getElementById('pick'), im = [...document.querySelectorAll('.stage img')], tx = [...document.querySelectorAll('.says > *')];
+  const go = () => { const i = +f.k.value; im.forEach((x, k) => x.classList.toggle('on', k === i)); tx.forEach((x, k) => { x.hidden = k !== i; }); }; f.addEventListener('change', go); go();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>チケット｜汐灯水族館（見本・架空の水族館）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="sub plain">
+<div class="top">
+<p class="mihon" role="note">見本（架空の水族館です）　名前・住所・電話・料金はすべて作り物です</p>
+<header class="head" data-over-photo>
+  <a class="logo" href="index.html"><span class="logo-ja">汐灯水族館</span><span class="logo-en">SHIOAKARI AQUARIUM</span></a>
+  <nav class="nav" aria-label="おもな案内"><a href="zones.html">展示</a><a href="night.html">夜の水族館</a><a href="visit.html">来館のご案内</a></nav>
+  <a class="btn-ticket" href="ticket.html" aria-current=page>チケット</a>
+  <details class="menu"><summary>メニュー</summary><nav aria-label="おもな案内（スマホ）"><a href="index.html">トップ</a><a href="zones.html">展示</a><a href="night.html">夜の水族館</a><a href="visit.html">来館のご案内</a><a href="ticket.html">チケット</a></nav></details>
+</header>
+</div>
+<main id="top">
+  <section class="buy" aria-labelledby="h"><h1 id="h">チケット</h1>
+    <form id="f">
+      <div class="buy-main">
+        <fieldset class="kinds"><legend>券の種類</legend><label><input type="radio" name="k" value="day" checked><span><b>一日券</b>9:30 から閉館まで</span></label><label><input type="radio" name="k" value="night"><span><b>夜の入館券</b>18:00 から閉館まで</span></label></fieldset>
+        <label class="date">来館日<input type="date" name="d" required></label>
+        <fieldset class="times"><legend>入館の時間</legend><div id="times"></div></fieldset>
+        <fieldset class="people"><legend>人数</legend><div id="people"></div></fieldset>
+      </div>
+      <aside class="bill" aria-label="えらんだ内容"><p id="when" class="when"></p><ul id="lines"></ul><p class="sum">合計<output id="sum">0円</output></p><button class="btn-gold">支払いへ進む</button><p id="msg" role="status" class="small">まだ買ったことにはなりません。料金はすべて見本で、税込です</p></aside>
+    </form>
+    <noscript><p>チケットの計算には JavaScript を使います。料金はトップページの表をごらんください。</p></noscript>
+  </section>
+  <section class="faq" aria-labelledby="fq"><h2 id="fq">買う前に</h2>
+    <details><summary>日時を変えられますか</summary><p>入館の時間の前なら、何度でも変えられます。手数料はかかりません。</p></details>
+    <details><summary>時間に遅れたら</summary><p>同じ日の最終入館 20:00 までなら、そのまま入れます。</p></details>
+    <details><summary>途中で外に出られますか</summary><p>一日券は、その日のうちなら何度でも入れます。夜の入館券は1回だけです。</p></details>
+    <details><summary>障害者手帳を持っています</summary><p>ご本人と付き添いの方1名は半額です。ネットでは選べないので、窓口で手帳をお見せください。</p></details>
+    <details><summary>団体で行きます</summary><p>20名からは、電話でご相談ください。00-0000-0000（見本の番号）</p></details>
+  </section>
+</main>
+<footer class="foot">
+  <p class="logo-ja">汐灯水族館</p>
+  <nav class="foot-nav" aria-label="ページの一覧"><a href="index.html">トップ</a><a href="zones.html">展示</a><a href="night.html">夜の水族館</a><a href="visit.html">来館のご案内</a><a href="ticket.html">チケット</a></nav>
+  <p class="small">このページは Web 制作の見本です。実在の水族館・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）。</p>
+</footer>
+
+<script>
+(() => { // 料金と時間：ここだけ直せば、画面の全部に出る
+  const PRICE = { day: [['大人（16歳以上）', 2800], ['子ども（6〜15歳）', 1400], ['幼児（3〜5歳）', 700], ['2歳以下', 0]], night: [['大人（16歳以上）', 2200], ['子ども（6〜15歳）', 1100], ['幼児（3〜5歳）', 500], ['2歳以下', 0]] };
+  const TIME = { day: ['9:30', '11:00', '13:00', '15:00', '17:00', '19:00'], night: ['18:00', '19:00', '20:00'] };
+  const f = document.getElementById('f'), $ = i => document.getElementById(i), yen = v => v.toLocaleString('ja-JP') + '円', count = [2, 0, 0, 0];
+  const pad = n => String(n).padStart(2, '0'), iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), now = new Date(), day = new Date(now); day.setDate(day.getDate() + 1);
+  const closed = d => d.getMonth() === 1 && d.getDay() === 3 && d.getDate() >= 8 && d.getDate() <= 14; // 2月の第2水曜日
+  f.d.min = iso(now); f.d.value = iso(day);
+  const q = new URLSearchParams(location.search).get('k'); if (PRICE[q]) f.k.value = q;
+  let pick = '';
+  const times = () => { const d = new Date(f.d.value + 'T00:00'), today = f.d.value === iso(now);
+    const open = t => { const [h, m] = t.split(':').map(Number); return !closed(d) && !(today && h * 60 + m <= now.getHours() * 60 + now.getMinutes()); };
+    const list = TIME[f.k.value]; if (!list.includes(pick) || !open(pick)) pick = list.find(open) || '';
+    $('times').innerHTML = list.map(t => `<label><input type="radio" name="t" value="${t}"${t === pick ? ' checked' : ''}${open(t) ? '' : ' disabled'}><span>${t}</span></label>`).join(''); };
+  const people = () => { $('people').innerHTML = PRICE[f.k.value].map(([n, y], i) => `<div class="step"><span>${n}<small>${y ? yen(y) : '無料'}</small></span><button type="button" data-i="${i}" data-s="-1" aria-label="${n}を1人へらす">−</button><output>${count[i]}</output><button type="button" data-i="${i}" data-s="1" aria-label="${n}を1人ふやす">＋</button></div>`).join(''); };
+  const bill = () => { const P = PRICE[f.k.value], d = new Date(f.d.value + 'T00:00'), ok = f.d.value && f.d.value >= f.d.min;
+    $('when').textContent = !ok ? '来館日を選んでください' : closed(d) ? 'この日は休館日です' : !pick ? 'この日の受け付けは終わりました' : `${d.getMonth() + 1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）${pick} 入館`;
+    $('lines').innerHTML = P.map(([n, y], i) => count[i] ? `<li><span>${n} × ${count[i]}</span><b>${yen(y * count[i])}</b></li>` : '').join('');
+    $('sum').textContent = yen(P.reduce((s, [, y], i) => s + y * count[i], 0)); };
+  const all = () => { times(); people(); bill(); };
+  f.addEventListener('change', e => { if (e.target.name === 't') { pick = e.target.value; bill(); } else all(); });
+  $('people').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const { i, s } = b.dataset; count[i] = Math.min(10, Math.max(0, count[i] + +s)); people(); bill(); $('people').querySelector(`[data-i="${i}"][data-s="${s}"]`).focus(); });
+  f.addEventListener('submit', e => { e.preventDefault(); $('msg').textContent = !pick ? '入館できる日と時間を選んでください' : count[0] + count[1] + count[2] + count[3] === 0 ? '人数を選んでください' : count[0] + count[1] === 0 ? '6歳より小さい方だけでは入れません' : '見本のため、支払いのページはありません。本番では、ここで内容を確かめてから支払います'; });
+  all();
+})();
+</script>
+</body>
+</html>

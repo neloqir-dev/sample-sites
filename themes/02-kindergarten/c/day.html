@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>一日｜くもまど幼稚園（見本・架空）｜C</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-day">
+<p class="mihon" role="note">見本（架空の幼稚園です）　名前・住所・電話・費用・日程はすべて作り物です</p><header class="head"><a class="logo" href="index.html">くもまど幼稚園</a><nav class="gnav" aria-label="おもな案内"><a href="places.html">園の中</a><a href="day.html" aria-current=page>一日</a><a href="cost.html">費用</a><a href="visit.html">見学</a></nav><a class="btn" href="visit.html">見学の日をえらぶ</a></header>
+<main id="top">
+<section class="hi"><h1>いま、みんなは<br>どこにいる？</h1><p>つまみを動かすと、時間と場所が変わります。黄色い丸が、子どもたちの帽子です。</p></section>
+<section class="clock"><div class="sky"><img src="img/sky-map.jpg" alt="空から見た園。白い園舎、円い芝生の園庭、砂場、台所、門"><div class="kids" id="kids" style="--x:52;--y:80" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="dial"><label for="t">時間をえらぶ</label><input type="range" id="t" min="450" max="1110" step="15" value="570" aria-describedby="what"></div>
+<div class="now"><output id="hm" for="t">9:30</output><div id="what" aria-live="polite"><h2></h2><p></p></div></div></section>
+<section class="eat"><img src="img/lunch.jpg" alt="園児4人と先生が、並んで給食を食べている" loading="lazy"><div><h2>ある週の給食</h2><dl class="rows"><div><dt>月曜</dt><dd>ごはん、さけ、とうふのみそしる</dd></div><div><dt>火曜</dt><dd>カレー、きゅうりのサラダ</dd></div><div><dt>水曜</dt><dd>お弁当の日</dd></div><div><dt>木曜</dt><dd>うどん、かぼちゃの天ぷら</dd></div><div><dt>金曜</dt><dd>パン、とり肉のシチュー</dd></div></dl></div></section><section class="pad split"><div><h2>雨の日</h2><p>長ぐつとかっぱで、外に出ます。強い雨の日は、ホールで大きな積み木を出します。</p></div><div><h2>水曜日</h2><p>お弁当の日です。降園は13時。預かり保育は、いつも通り 18:30 まであります。</p></div></section>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="places.html">園の中</a><a href="day.html" aria-current=page>一日</a><a href="cost.html">費用</a><a href="visit.html">見学</a></nav><p class="logo">くもまど幼稚園</p><p>このページは Web 制作の見本です。実在の園・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）で、写っている子どもと先生は実在しません。言葉も作り物です。</p></footer>
+<script>
+(() => {
+  // 何分から：場所（写真の上の%）、見出し、説明。直す時はここだけ
+  const P = [[450, 49, 26, '早い登園', '預かり保育の部屋で、絵をかいたり積み木をしたり。'], [510, 52, 82, '登園', '門で先生とあいさつ。バスの子も、8時25分までに着きます。'], [570, 45, 52, '外の時間', '芝生で走る子、虫をさがす子。何をするかは、自分できめます。'], [630, 11, 62, '砂場へ', '大きな山を作る日が続いています。水も使えます。'], [705, 90, 38, '給食', '台所のとなりの部屋で、みんなで食べます。'], [765, 49, 26, '部屋の遊び', '工作、ままごと、お昼寝。体を休める時間です。'], [795, 49, 26, '絵本', '先生が1さつ読みます。続きは、また明日。'], [840, 52, 82, '降園', 'その日にあった事を、先生からお伝えします。'], [870, 49, 26, '預かり保育', 'おやつは15時。晴れていれば、もう一度外へ出ます。'], [1080, 49, 26, 'お迎え', '18時30分まで。遅れる時は、お電話ください。']];
+  const t = document.getElementById('t'), k = document.getElementById('kids'), w = document.getElementById('what'); let last;
+  const draw = () => { const m = +t.value, p = P.filter(x => x[0] <= m).pop(), s = Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); document.getElementById('hm').textContent = s; t.setAttribute('aria-valuetext', s + ' ' + p[3]); if (p === last) return; last = p; k.style.setProperty('--x', p[1]); k.style.setProperty('--y', p[2]); w.children[0].textContent = p[3]; w.children[1].textContent = p[4]; };
+  t.addEventListener('input', draw); draw();
+})();
+</script>
+</body>
+</html>

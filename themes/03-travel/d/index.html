@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>宵渡 一夜（見本・架空の旅）｜D 飛行機に乗って宿へ着くまでの案</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="mihon" role="note">見本（架空の旅です）　名前・便・住所・電話・料金はすべて作り物です</p>
+<header class="head"><a class="logo" href="#top">宵渡</a><nav class="menu" aria-label="ページ"><a href="flight.html">便</a><a href="rooms.html">部屋</a><a href="table.html">湯と食</a><a href="ask.html">申しこむ</a></nav></header>
+<main id="top">
+  <section class="trip" id="trip" aria-label="一夜の旅。飛行機の扉から乗りこみ、機内で食事をして、窓の外の月の前を飛び、雲を抜けて海ぞいの宿へ着き、朝をむかえる">
+    <div class="stage" id="stage">
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <div class="shade" aria-hidden="true"></div>
+      <ol class="says">
+        <li><h1>灯りの中へ、<br>乗りこむ。</h1><p>東都を 19:10 に出て、岬の宿で朝をむかえるまで。下へ送ると、旅が進みます。</p></li>
+        <li><h2>八席だけの、<br>夜の便。</h2><p>通路のいちばん奥まで、灯りは足もとだけです。</p></li>
+        <li class="l"><h2>雲の上で、<br>椀をひとつ。</h2><p>だしのにおいで、旅が始まります。窓の外は、もう月です。</p></li>
+        <li><h2>月の前を、<br>飛んでいく。</h2><p>東都から南灯まで、二時間と十分。</p></li>
+        <li class="l"><h2>同じ月が、<br>海を照らす。</h2><p>空港からは、宿の車で四十分。右の窓が、ずっと海です。</p></li>
+        <li><h2>丸い窓が、<br>待っている。</h2><p>松の庭をぬけた先の、離れ。夜遅いお着きでも、湯は熱いままです。</p></li>
+        <li><h2>月も、<br>ついてきた。</h2><p>時計もテレビもありません。丸い窓に、海がひとつ。</p></li>
+        <li><h2>三時の湯は、<br>ひとりの湯。</h2><p>縁を低く切ったので、湯がそのまま海へ続いて見えます。</p></li>
+        <li><h2>それから、<br>朝になる。</h2><p>鉄瓶に白湯があります。</p><a class="btn" href="#go">この夜を申しこむ</a></li>
+      </ol>
+      <p class="clock" aria-hidden="true" id="clock">19:10</p>
+      <div class="knob" id="knob"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring"/><circle cx="60" cy="60" r="50" class="run" pathLength="1"/><circle cx="60" cy="60" r="36" class="cap"/><g id="hand"><path d="M74 10c0-1.6-2.4-2.4-5-2.4h-6L56-2h-3.4l3.4 9.6h-6.4L46.4 4H44l1.6 6L44 16h2.4l3.2-3.6H56L52.600 22H56l7-9.600h6c2.600 0 5-.8 5-2.400z"/></g></svg><input type="range" id="turn" min="0" max="600" value="0" aria-label="夜の時刻を回す"></div>
+    </div>
+  </section>
+
+  <section class="go" id="go" aria-labelledby="go-t">
+    <h2 id="go-t">一夜を、<br>申しこむ。</h2>
+    <form id="f" novalidate>
+      <fieldset><legend>お部屋</legend><div class="moons">
+        <label><input type="radio" name="r" value="86000" checked><span><i style="--m:-34%"></i><b>汀</b>62㎡<br>檜の内湯</span></label>
+        <label><input type="radio" name="r" value="124000"><span><i style="--m:-66%"></i><b>沖</b>84㎡<br>石の露天</span></label>
+        <label><input type="radio" name="r" value="210000"><span><i style="--m:-240%"></i><b>離れ</b>130㎡<br>露天と水盤</span></label>
+      </div></fieldset>
+      <div class="two"><label class="fld">泊まる夜<select name="n"><option value="1">1泊</option><option value="2" selected>2泊</option><option value="3">3泊</option></select></label><label class="fld">人数<select name="p"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option></select></label></div>
+      <label class="fld">東都を出る日<em>必須</em><input type="date" name="date" required data-err="きょうより後の日をえらんでください" aria-describedby="date-err"><small class="err" id="date-err" role="alert"></small></label>
+      <label class="fld">メール<em>必須</em><small>例：name@example.com</small><input type="email" name="mail" required autocomplete="email" data-err="メールの形を確かめてください" aria-describedby="mail-err"><small class="err" id="mail-err" role="alert"></small></label>
+      <p class="sum" aria-live="polite"><b id="sum"></b><small>往復の便（お一人 124,000円）、お部屋、朝夕の食事、送迎まで。見本の料金・税込</small></p>
+      <button class="btn send">この夜を申しこむ</button><p class="done" role="status"></p>
+    </form>
+    <dl>
+      <div><dt>行きの便</dt><dd><span class="nb">19:10 東都</span>から<span class="nb">21:20 南灯</span><small>毎日1便、八席</small></dd></div>
+      <div><dt>帰りの便</dt><dd><span class="nb">16:00 南灯</span>から<span class="nb">18:10 東都</span></dd></div>
+      <div><dt>宿</dt><dd>海ノ庭、七室<small>南灯町 岬 7（架空の住所）</small></dd></div>
+      <div><dt>変更</dt><dd>7日前まで無料<small>それより後は、合計の半分をいただきます</small></dd></div>
+      <div><dt>電話</dt><dd><span class="nb">00-0000-0000</span><small>見本の番号、9:00〜20:00</small></dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="foot"><p>宵渡</p><p>このページは Web 制作の見本です。実在の宿・航空会社・空港とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script src="form.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

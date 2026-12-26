@@ -1,0 +1,68 @@
+/* 宵渡 海ノ庭 A：丸窓と月。最初の丸窓が開き、写真の形は月のように半分・まる・欠けと変わる。四角い枠は使わない。 */
+:root { color-scheme: dark; --bg: #0b0806; --ink: #f4ebdd; --mute: #bdb0a0; --lamp: #f3c078; --line: rgba(244, 235, 221, .18); --pad: clamp(20px, 6.5vw, 120px);
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/2.1 var(--serif); letter-spacing: .06em; overflow-wrap: anywhere; }
+a { color: inherit; } img { display: block; width: 100%; object-fit: cover; } h1, h2, h3, p { margin: 0; font-weight: 400; } h1, h2, h3 { text-wrap: balance; word-break: keep-all; } p, li, small { text-wrap: pretty; } .nb { white-space: nowrap; }
+.mihon { background: #1a120a; color: #f3e2c6; font-size: 13px; line-height: 1.6; letter-spacing: 0; text-align: center; padding: 6px 12px; }
+.top { position: absolute; inset: 0 0 auto; z-index: 5; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; padding: 16px var(--pad); }
+.logo { font-size: 28px; letter-spacing: .2em; text-decoration: none; white-space: nowrap; min-height: 48px; display: inline-flex; align-items: center; } .logo span { font-size: 15px; margin-left: 10px; }
+nav { display: flex; gap: 0 10px; margin: 0 -12px; font-size: 16px; } nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; text-decoration: none; } nav a:hover { color: var(--lamp); }
+
+/* 丸窓：はじめに月の大きさから開く */
+.hero { position: relative; height: clamp(560px, calc(100svh - 84px), 1150px); overflow: hidden; }
+.hero-img { position: absolute; inset: 0; background: url(img/marumado.jpg) 50% 50% / cover; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); animation: open 1.8s cubic-bezier(.6, 0, .2, 1) both; }
+@keyframes open { from { clip-path: circle(5vw at 56% 38%); } to { clip-path: circle(120vw at 50% 38%); } }
+.hero-text { position: absolute; right: var(--pad); top: clamp(120px, 17svh, 200px); writing-mode: vertical-rl; }
+.hero h1 { font-size: clamp(36px, min(4.4vw, 8svh), 76px); line-height: 1.7; letter-spacing: .2em; } .hero-text p { margin-right: 1.4em; padding-top: 5.6em; font-size: 18px; letter-spacing: .2em; }
+
+.book { position: relative; z-index: 2; margin: -76px var(--pad) 0; display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; align-items: center; background: #f4ebdd; color: #22170c; border-radius: 60px; padding: 12px 12px 12px 24px; }
+.book label { padding: 6px 22px; font-size: 14px; line-height: 1.5; min-width: 0; } .book label + label { border-left: 1px solid rgba(34, 23, 12, .2); }
+.book input, .book select { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; color-scheme: light; font: 19px/1.6 var(--serif); appearance: none; -webkit-appearance: none; } .book select { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2322170c' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 4px center; }
+.book button, .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 72px; padding: 0 44px; border: 0; border-radius: 99px; background: #22170c; color: #f8eedf; font: 600 17px/1.5 var(--serif); letter-spacing: .1em; text-decoration: none; cursor: pointer; white-space: nowrap; } .book button:hover { background: #4b341b; }
+#msg { position: absolute; top: 100%; left: 0; right: 0; padding: 14px 46px 0; color: var(--ink); font-size: 15px; line-height: 1.8; }
+.book [aria-invalid=true] { outline: 2px solid #a3271b; outline-offset: 2px; }
+
+.word { padding: clamp(170px, 19vw, 300px) var(--pad) clamp(110px, 13vw, 210px); text-align: center; font-size: clamp(18px, 2vw, 30px); line-height: 2.6; }
+h2 { font-size: clamp(34px, 4.2vw, 66px); letter-spacing: .24em; line-height: 1.6; }
+
+/* 客室：のぼる月（上が丸い半月） */
+.rooms { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 130px); align-items: end; padding: 0 var(--pad); }
+.rooms > img { aspect-ratio: 4 / 5; object-position: 66% 50%; border-radius: 50% 50% 28px 28px / 40% 40% 28px 28px; }
+.rooms ul { list-style: none; margin: 30px 0 0; padding: 0; } .rooms li { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+h3 { font-size: 25px; letter-spacing: .12em; } h3 small { margin-left: 12px; font-size: 14px; color: var(--mute); letter-spacing: .04em; } .rooms li p { font-size: 16px; } .rooms li p:nth-child(2) { color: var(--mute); } .yen { grid-column: 2; grid-row: 1; font-size: 22px !important; color: var(--lamp); font-variant-numeric: tabular-nums; letter-spacing: .02em; } .fine { margin-top: 16px; font-size: 14px; color: var(--mute); line-height: 1.8; }
+
+/* 湯：満月 */
+.bath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(32px, 7vw, 130px); align-items: center; padding: clamp(130px, 16vw, 260px) var(--pad) 0; } .bath img { order: 2; aspect-ratio: 1; object-position: 38% 50%; border-radius: 50%; } .bath p, .dining p { margin-top: 20px; max-width: 23em; }
+/* 食事：かたむく月（右が丸い） */
+.dining { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 130px); align-items: center; padding: clamp(130px, 16vw, 260px) var(--pad) 0 0; } .dining img { order: -1; aspect-ratio: 3 / 2; border-radius: 0 999px 999px 0; }
+.access { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 130px); align-items: center; padding: clamp(130px, 16vw, 260px) var(--pad) clamp(110px, 12vw, 190px); } .access img { aspect-ratio: 5 / 6; object-position: 60% 50%; border-radius: 28px 28px 50% 50% / 28px 28px 42% 42%; }
+.access ol { list-style: none; margin: 28px 0; padding: 0; } .access li { position: relative; padding: 0 0 26px 38px; } .access li::before { content: ""; position: absolute; left: 0; top: 13px; width: 13px; height: 13px; border-radius: 50%; background: var(--lamp); box-shadow: 0 0 18px var(--lamp); } .access li:first-child::after { content: ""; position: absolute; left: 6px; top: 32px; bottom: -8px; border-left: 1px solid var(--lamp); opacity: .5; } .access b { display: block; font-weight: 400; font-size: 23px; line-height: 1.7; }
+.btn { background: var(--lamp); color: #1d1206; min-height: 64px; margin-top: 32px; } .btn:hover { background: #ffdca8; }
+.foot { padding: 36px var(--pad) 64px; font-size: 14px; line-height: 1.9; color: var(--mute); } .foot-name { font-size: 19px; letter-spacing: .2em; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; } .book :focus-visible { outline-color: #8a5410; outline-offset: 2px; }
+
+h3 { white-space: nowrap; } @media (max-width: 1080px) { h3 small { display: block; margin: 0; } }
+@media (max-width: 860px) {
+  .rooms, .bath, .dining, .access { grid-template-columns: minmax(0, 1fr); } .bath img, .dining img { order: 0; } .dining { padding-right: 0; } .dining > div { order: 2; padding: 0 var(--pad); } .dining img { width: 94%; }
+  .bath, .dining, .access { padding-top: 110px; } .access img { order: 2; }
+  .book { grid-template-columns: 1fr 1fr; border-radius: 40px; padding: 14px; margin-top: 0; } .book label:first-child { grid-column: 1 / -1; border-bottom: 1px solid rgba(34, 23, 12, .2); } .book label:nth-child(2) { border: 0; } .book button { grid-column: 1 / -1; min-height: 60px; margin-top: 8px; border-radius: 30px; } #msg { position: static; grid-column: 1 / -1; color: #3f2f1f; padding: 12px 14px 4px; font-size: 14px; }
+  .word { padding-top: 110px; }
+}
+@media (max-width: 640px) {
+  .head { padding: 10px var(--pad); } .hero { height: auto; min-height: 0; padding: 0 var(--pad) 40px; }
+  .hero-img { inset: 0; background-size: 218vw auto; background-position: 50% 150px; background-repeat: no-repeat; -webkit-mask-image: linear-gradient(transparent 150px, #000 170px, #000 calc(150px + 100vw), transparent calc(150px + 145vw)); mask-image: linear-gradient(transparent 150px, #000 170px, #000 calc(150px + 100vw), transparent calc(150px + 145vw)); animation: none; }
+  .hero-text { position: relative; right: 0; top: 0; writing-mode: horizontal-tb; padding-top: calc(150px + 108vw); } .hero h1 { font-size: clamp(32px, 10.6vw, 60px); line-height: 1.6; letter-spacing: .12em; } .hero-text p { margin: 10px 0 0; padding: 0; }
+  .logo { font-size: 24px; } nav { gap: 0; } h2 { font-size: 36px; } h3 small { display: block; margin: 0; }
+}
+@media (max-width: 460px) { .word { font-size: clamp(15px, 4.6vw, 19px); letter-spacing: .02em; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-img { animation: none; } }
+
+/* ---- 下のページへの案内 ---- */
+/* ページの案内 */
+.gnav { display: flex; gap: 0 4px; margin: 0 0 0 auto; font-size: 16px; } .gnav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; text-decoration: none; white-space: nowrap; } .gnav a:hover, .gnav [aria-current] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 1px; }
+@media (max-width: 860px) { .head { flex-wrap: wrap; row-gap: 4px; } .gnav { order: 3; width: calc(100% + 24px); margin: 0 -12px; } }
+@media (max-width: 350px) { .gnav a { padding: 0 9px; } }
+.fnav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 14px; font-size: 15px; } .fnav a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; text-underline-offset: 6px; text-decoration-thickness: 1px; }

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>回り方｜汐灯水族館（見本・架空）｜C</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sub.css">
+</head>
+<body class="p-plan">
+<header class="top"><p class="mihon" role="note">見本（架空の水族館です）　名前・住所・電話・料金・予定・混みぐあいはすべて作り物です</p><div class="head"><a class="logo" href="index.html">汐灯水族館</a><nav class="gnav" aria-label="おもな案内"><a href="floors.html">三つの階</a><a href="plan.html" aria-current=page>回り方</a><a href="visit.html">来館</a><a href="ticket.html">入館券</a></nav><a class="btn" href="ticket.html">入館券をえらぶ</a></div></header>
+<main id="top">
+<section class="lead" aria-labelledby="t"><h1 id="t">何時に着きますか。</h1><p>着く時間と、一緒に来る人をえらぶと、まにあう予定を入れた回り方が出ます。</p></section><form class="planner" id="f"><div><fieldset><legend>着く時間</legend><div class="chips"><label><input type="radio" name="t" value="600" checked><span>10:00</span></label><label><input type="radio" name="t" value="690"><span>11:30</span></label><label><input type="radio" name="t" value="780"><span>13:00</span></label><label><input type="radio" name="t" value="930"><span>15:30</span></label><label><input type="radio" name="t" value="1080"><span>18:00</span></label></div></fieldset><fieldset><legend>一緒に来る人</legend><div class="chips"><label><input type="radio" name="w" value="all" checked><span>大人だけ</span></label><label><input type="radio" name="w" value="kid"><span>小さな子と</span></label><label><input type="radio" name="w" value="dim"><span>暗い所が苦手</span></label></div></fieldset><p><a class="btn" href="ticket.html" id="buy">この時間で券をえらぶ</a></p></div><ol id="route" aria-live="polite"></ol></form>
+</main>
+<footer class="foot"><nav class="fnav" aria-label="ほかのページ"><a href="index.html">トップ</a><a href="floors.html">三つの階</a><a href="plan.html" aria-current=page>回り方</a><a href="visit.html">来館</a><a href="ticket.html">入館券</a></nav><p class="foot-name">汐灯水族館</p><p>このページは Web 制作の見本です。実在の水族館・団体とは関係ありません。写真はどれもイメージ（生成した画像・見本）です。</p></footer>
+<script>
+(() => {
+  // 予定と、階ごとの分数。直す時はここだけ
+  const EV = [[660, '群れの海の餌の時間', '1階', 0], [840, '解説「クラゲが光るしくみ」', '地下1階', 1], [990, '群れの海の餌の時間', '1階', 0], [1140, '飼育員と歩く闇の間', '地下2階、先着12名', 2]];
+  const f = document.getElementById('f'), hm = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+  const draw = () => { const t = +f.t.value, w = f.w.value, k = w === 'kid' ? 10 : 0; let c = t; const L = [];
+    const add = (n, x, m) => { L.push([c, n, x]); c += m; };
+    add('入口', w === 'kid' ? '授乳室とおむつ台は、1階と地下1階にあります' : 'ロッカーに荷物を入れて、身軽にどうぞ', 10);
+    const F = [['群れの海', '奥のベンチがおすすめです', 30 + k], ['海月の間', w === 'kid' ? '円い部屋で、ひと休み' : '十二の水槽を、ぐるりと', 25 + k], w === 'dim' ? ['明るい回り道', '闇の間は通らずに、窓ごしに見られます', 10] : ['闇の間', '入口のいすで三分、目を慣らしてから', 20]];
+    F.forEach((x, i) => { const e = EV.find(v => v[3] === i && v[0] >= c - 5 && v[0] <= c + x[2] + 20 && !(w === 'dim' && i === 2)); add(x[0], x[1], x[2]); if (e) { if (c < e[0]) c = e[0]; L.push([e[0], e[1], e[2], 1]); c = Math.max(c, e[0] + 15); } });
+    L.sort((a, b) => a[0] - b[0]); L.push([Math.ceil(c / 5) * 5, '出口', t >= 1080 ? '閉館は 21:00 です' : '当日なら、手のスタンプで何度でも入れます']);
+    document.getElementById('route').innerHTML = L.map(([m, n, x, e]) => `<li${e ? ' class="ev"' : ''}><time>${hm(m)}</time><p><b>${n}</b>${x}</p></li>`).join(''); document.getElementById('buy').href = 'ticket.html' + (t >= 1080 ? '?k=night' : ''); };
+  f.addEventListener('change', draw); draw();
+})();
+</script>
+</body>
+</html>
